@@ -1,0 +1,22 @@
+// Definition-first glossary in plain English. Short answers are easy to quote.
+export const GLOSSARY: { term: string; def: string }[] = [
+  { term: 'Local SEO', def: 'Local SEO is the work that helps your business show up when people search near them, like "plumber Newport" or "dentist near me". It covers Google Maps, Google Search and AI tools.' },
+  { term: 'Map Pack (Local Pack)', def: 'The Map Pack is the map and the three business listings Google shows at the top of many local searches. Those three spots get a lot of the calls.' },
+  { term: 'Google Business Profile (GBP)', def: 'Google Business Profile is the free listing that shows your business on Google Maps and Search. It holds your hours, photos, services, reviews and call button. It used to be called Google My Business.' },
+  { term: 'GMB', def: 'GMB means Google My Business. That is the old name for Google Business Profile. People still search for both names.' },
+  { term: 'NAP consistency', def: 'NAP means name, address and phone number. NAP consistency means these match exactly on your website, your Google profile and every listing, so nothing looks mixed up.' },
+  { term: 'Local citation', def: 'A local citation is a mention of your business name, address and phone number on another website, like an online directory. A link is nice but not needed. Matching details are what count.' },
+  { term: 'Service area business', def: 'A service area business goes to its customers, like a plumber or cleaner. Google lets these businesses hide their address and show the areas they serve instead.' },
+  { term: 'Relevance, distance and prominence', def: 'These are the three main things Google says it uses to order local results. Relevance is how well you match the search. Distance is how far you are from the searcher. Prominence is how well known you are.' },
+  { term: 'AEO (Answer Engine Optimisation)', def: 'AEO means shaping your pages to give short, clear answers to questions, so search tools can use them. It is a way of writing, not a secret trick.' },
+  { term: 'GEO (Generative Engine Optimisation)', def: 'GEO means trying to be a source that AI tools like ChatGPT or Gemini use when they write an answer. Google says its AI features still rely on normal SEO. Other tools work differently and no one can guarantee a mention.' },
+  { term: 'Google AI Overviews', def: 'AI Overviews are short AI-written summaries that Google sometimes shows at the top of a search. They link to the pages they used. Clear, correct and helpful pages are the best way to be considered.' },
+  { term: 'Entity (in SEO)', def: 'An entity is a clear "thing" that search engines can recognise, like a person, a business or a place. Using the same name and facts everywhere helps them know exactly who you are.' },
+  { term: 'Schema markup', def: 'Schema markup is code that labels what is on a page, like "this is a business" or "this is a question and answer". It helps search engines understand the page and can unlock rich results.' },
+  { term: 'E-E-A-T', def: 'E-E-A-T means experience, expertise, authoritativeness and trustworthiness. It is how Google\'s quality reviewers judge content. Showing who wrote it, and real proof of your work, supports it.' },
+  { term: 'Search intent', def: 'Search intent is the reason behind a search. Does the person want to learn, compare, or buy? Matching your page to that reason helps you rank and get enquiries.' },
+  { term: 'Core Web Vitals', def: 'Core Web Vitals are Google\'s checks of how a page feels: how fast it loads, how quickly it reacts when you tap, and whether the layout jumps around.' },
+  { term: 'Google Search Console', def: 'Google Search Console is a free tool that shows how your website does in Google. It lists views, clicks, your average position, problems and the searches that bring people to you.' },
+  { term: 'Backlink', def: 'A backlink is a link from another website to yours. Google says links are part of prominence, so good, relevant local links help.' },
+  { term: 'llms.txt', def: 'llms.txt is a plain-text file some people add to a website to help AI tools. It is not an official standard. Google says its search does not use it, so it will not help or hurt your Google results.' },
+];
