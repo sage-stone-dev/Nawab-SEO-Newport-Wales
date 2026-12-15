@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nawab Khan logo">
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16327A"/><stop offset="1" stop-color="#0B1B3A"/></linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCB5C"/><stop offset="1" stop-color="#FFA81F"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#t)"/>
+  <path d="M32 57C20.5 43.5 14.5 35.5 14.5 26.5a17.5 17.5 0 1 1 35 0c0 9-6 17-17.5 30.5z" fill="url(#p)"/>
+  <path d="M24.5 33V19.5L39.5 33V19.5" fill="none" stroke="#0B1B3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
