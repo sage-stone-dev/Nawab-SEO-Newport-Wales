@@ -35,7 +35,7 @@ export default function AreasPage() {
             <p className="mt-1 text-sm text-ink/60">{zoneText[z]}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {areasByZone(z).map((a) => (
-                <Link key={a.slug} href={`/areas/${a.slug}`} className="rounded-2xl bg-white p-6 hover:bg-mist">
+                <Link key={a.slug} href={`/areas/${a.slug}`} className="card card-hover p-6">
                   <h3 className="font-display text-xl font-bold">{a.name}</h3>
                   <p className="mt-1 text-sm text-ink/60">{a.postcodes}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink/75">{a.intro}</p>
