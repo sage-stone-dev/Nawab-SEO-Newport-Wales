@@ -6,8 +6,12 @@
 
 export const SITE = {
   name: 'Nawab Khan',
-  brand: 'Nawab Khan | Local SEO Newport',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://nawabkhan-seo.vercel.app',
+  brand: 'Nawab Khan | SEO Specialist',
+  // Set NEXT_PUBLIC_SITE_URL once you own a domain (e.g. https://nawabkhan.com).
+  // Until then, Vercel's own production URL is used automatically.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://nawabkhan.vercel.app'),
   email: 'nawabkhanpk74@gmail.com',
   whatsappDisplay: '+92 330 6418738',
   whatsappNumber: '923306418738',

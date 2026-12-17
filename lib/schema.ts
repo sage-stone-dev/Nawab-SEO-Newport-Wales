@@ -49,7 +49,7 @@ export const businessSchema = () => ({
   '@type': 'ProfessionalService',
   '@id': `${SITE.url}/#business`,
   name: SITE.brand,
-  alternateName: ['Nawab Khan SEO', 'Local SEO Newport'],
+  alternateName: ['Nawab Khan SEO', 'Nawab Khan Local SEO Newport'],
   url: SITE.url,
   image: `${SITE.url}/nawab-khan.webp`,
   description: SITE.description,
