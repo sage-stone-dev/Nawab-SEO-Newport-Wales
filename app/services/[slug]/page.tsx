@@ -69,7 +69,7 @@ export default async function ServicePage({ params }: P) {
           <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/services" className="hover:text-ink">Services</Link> / {s.title}
         </nav>
         <h1 className="mt-4 max-w-[22ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">{s.h1}</h1>
-        <div className="mt-6 max-w-[62ch] rounded-2xl bg-white p-5 shadow-[inset_4px_0_0_#1F5C66]">
+        <div className="mt-6 max-w-[62ch] rounded-2xl bg-white p-5 shadow-[inset_4px_0_0_#2343D6]">
           <p className="font-display text-sm font-bold text-usk">In short</p>
           <p className="mt-1 text-lg leading-relaxed">{s.short}</p>
         </div>
