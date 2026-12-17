@@ -10,14 +10,14 @@
 
 html { scroll-behavior: smooth; }
 body {
-  background: #F4F6F5;
-  color: #10242B;
+  background: #F5F7FB;
+  color: #0B1B3A;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 :focus-visible {
-  outline: 3px solid #1F5C66;
+  outline: 3px solid #2343D6;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -27,6 +27,12 @@ body {
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold transition-colors;
   }
   .btn-primary { @apply bg-ink text-paper hover:bg-usk; }
+  .btn-cta { @apply bg-bridge text-ink shadow-[0_8px_24px_-8px_rgba(255,184,46,.7)] hover:bg-[#ffc94d]; }
+  .btn-outline-light { @apply border-2 border-white/30 text-white hover:border-white hover:bg-white/10; }
+  .card { @apply rounded-2xl border border-ink/10 bg-white shadow-[0_1px_2px_rgba(11,27,58,.04),0_12px_32px_-18px_rgba(11,27,58,.25)]; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-usk/40 hover:shadow-[0_18px_40px_-18px_rgba(35,67,214,.45)]; }
+  .chip { @apply inline-flex min-h-[40px] items-center rounded-full border border-ink/10 bg-white px-4 text-sm font-medium transition-colors hover:border-usk hover:bg-usk hover:text-white; }
+  .hero-grid { background-image: linear-gradient(rgba(143,176,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(143,176,255,.08) 1px, transparent 1px); background-size: 44px 44px; }
   .btn-wa { @apply bg-[#128C4A] text-white hover:bg-[#0E7039]; }
   .btn-ghost { @apply border-2 border-ink/20 text-ink hover:border-ink; }
   .prose-lite p { @apply mb-4 max-w-[68ch] leading-relaxed text-ink/85; }
@@ -44,6 +50,12 @@ body {
 .pin-drop-1 { animation-delay: 0.25s; }
 .pin-drop-2 { animation-delay: 0.55s; }
 .pin-drop-3 { animation-delay: 0.85s; }
+@keyframes sheet { from { opacity:0; transform: translateY(16px) scale(.98);} to {opacity:1; transform:none;} }
+.sheet-in { animation: sheet .3s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes marquee { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+.marquee-track { display:flex; width:max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.outline-word { color: transparent; -webkit-text-stroke: 2px rgba(143,176,255,.35); }
 @keyframes rowin {
   from { opacity: 0; transform: translateX(10px); }
   to { opacity: 1; transform: translateX(0); }
@@ -52,7 +64,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pin-drop, .row-in { animation: none; }
+  .pin-drop, .row-in, .sheet-in, .marquee-track { animation: none; }
 }
 
 details > summary { list-style: none; }

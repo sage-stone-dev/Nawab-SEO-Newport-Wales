@@ -4,6 +4,7 @@ import '@fontsource-variable/instrument-sans';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import CtaPopup from '@/components/CtaPopup';
 import StickyBar from '@/components/StickyBar';
 import JsonLd from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
@@ -12,7 +13,7 @@ import { graph, personSchema, businessSchema } from '@/lib/schema';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Local SEO Newport | Nawab Khan, Google Maps, GBP & AI Search',
+    default: 'Nawab Khan | SEO Specialist for Newport, Wales',
     template: '%s | Nawab Khan',
   },
   description: SITE.description,
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_GB',
     siteName: SITE.brand,
-    title: 'Local SEO Newport | Nawab Khan',
+    title: 'Nawab Khan | SEO Specialist for Newport, Wales',
     description: SITE.description,
     url: SITE.url,
   },
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   // verification: { google: 'YOUR_TOKEN' },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F4F6F5' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0B1B3A' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <StickyBar />
+        <CtaPopup />
       </body>
     </html>
   );
