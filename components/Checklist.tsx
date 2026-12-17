@@ -60,7 +60,7 @@ export default function Checklist() {
               {g.items.map((it) => (
                 <li key={it}>
                   <label className={`flex min-h-[52px] cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition-colors ${done[it] ? 'border-usk bg-usk/5' : 'border-ink/10 bg-white hover:border-ink/30'}`}>
-                    <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#1F5C66]" checked={!!done[it]} onChange={(e) => setDone({ ...done, [it]: e.target.checked })} />
+                    <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#2343D6]" checked={!!done[it]} onChange={(e) => setDone({ ...done, [it]: e.target.checked })} />
                     <span className="leading-snug">{it}</span>
                   </label>
                 </li>

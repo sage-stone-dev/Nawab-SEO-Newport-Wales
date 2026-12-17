@@ -27,9 +27,9 @@ export function SearchConsoleMock() {
         ))}
       </div>
       <svg viewBox="0 0 300 110" className="mt-3 w-full" role="img" aria-label="Sample line chart: clicks and impressions rising over 16 weeks">
-        {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#DCE5E4" />)}
-        <polyline points={pts(imps, 105)} fill="none" stroke="#1F5C66" strokeWidth="2.5" strokeLinejoin="round" />
-        <polyline points={pts(clicks, 105)} fill="none" stroke="#D7263D" strokeWidth="2.5" strokeLinejoin="round" />
+        {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#DCE4F4" />)}
+        <polyline points={pts(imps, 105)} fill="none" stroke="#2343D6" strokeWidth="2.5" strokeLinejoin="round" />
+        <polyline points={pts(clicks, 105)} fill="none" stroke="#E5383B" strokeWidth="2.5" strokeLinejoin="round" />
       </svg>
       <p className="mt-1 flex gap-4 text-[11px] text-ink/65"><span><b className="text-usk">━</b> Views in Google</span><span><b className="text-pin">━</b> Clicks to the website</span></p>
     </Frame>
@@ -55,7 +55,7 @@ export function ProfileMock() {
       </ul>
       <p className="mt-3 text-[13px] text-ink/70">Open · Closes 6pm · Emergency call-outs</p>
       <div className="mt-3 grid grid-cols-3 gap-2" aria-hidden>
-        {['#CFE0D6', '#BFDDE2', '#E6EDEB'].map((c, i) => <div key={i} className="h-14 rounded-md" style={{ background: c }} />)}
+        {['#C9D6F2', '#C9D6F2', '#E4EAF6'].map((c, i) => <div key={i} className="h-14 rounded-md" style={{ background: c }} />)}
       </div>
     </Frame>
   );

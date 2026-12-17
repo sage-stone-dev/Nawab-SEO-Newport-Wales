@@ -32,8 +32,8 @@ export default function TrustBar() {
   items.push(<span key="g">Follows Google&apos;s own rules</span>);
 
   return (
-    <section aria-label="Trust facts" className="wrap mt-10">
-      <ul className="flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl border border-ink/10 bg-white px-5 py-4 text-[15px]">
+    <section aria-label="Trust facts" className="wrap">
+      <ul className="card flex flex-wrap items-center gap-x-8 gap-y-3 px-6 py-5 text-[15px]">
         {items.map((n, i) => <li key={i}>{n}</li>)}
       </ul>
     </section>

@@ -11,10 +11,10 @@ function Pin({ x, y, n, cls, you }: { x: number; y: number; n: number; cls: stri
     <g className={`pin-drop ${cls}`} style={{ transformBox: 'fill-box' }}>
       <path
         d={`M${x} ${y} c-12 -16 -18 -24 -18 -33 a18 18 0 1 1 36 0 c0 9 -6 17 -18 33z`}
-        fill={you ? '#D7263D' : '#10242B'}
+        fill={you ? '#E5383B' : '#0B1B3A'}
       />
-      <circle cx={x} cy={y - 33} r="10" fill="#F4F6F5" />
-      <text x={x} y={y - 28.5} textAnchor="middle" fontSize="13" fontWeight="700" fill="#10242B">{n}</text>
+      <circle cx={x} cy={y - 33} r="10" fill="#F5F7FB" />
+      <text x={x} y={y - 28.5} textAnchor="middle" fontSize="13" fontWeight="700" fill="#0B1B3A">{n}</text>
     </g>
   );
 }
@@ -23,7 +23,7 @@ export default function MapHero() {
   return (
     <div className="overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_rgba(16,36,43,.15),0_24px_48px_-24px_rgba(16,36,43,.35)]">
       <svg viewBox="0 0 480 300" role="img" aria-label="Stylised map of Newport with the River Usk, the Transporter Bridge and three map pins" className="block w-full">
-        <rect width="480" height="300" fill="#E6EDEB" />
+        <rect width="480" height="300" fill="#E4EAF6" />
         {/* streets */}
         <g stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none">
           <path d="M0 80 L190 96 L330 60 L480 78" />
@@ -35,22 +35,22 @@ export default function MapHero() {
           <path d="M0 160 L110 170" /><path d="M360 0 L380 110" /><path d="M200 210 L300 250 L480 240" />
         </g>
         {/* parks */}
-        <rect x="20" y="200" width="90" height="60" rx="14" fill="#CFE0D6" />
-        <rect x="380" y="180" width="80" height="70" rx="14" fill="#CFE0D6" />
+        <rect x="20" y="200" width="90" height="60" rx="14" fill="#C9D6F2" />
+        <rect x="380" y="180" width="80" height="70" rx="14" fill="#C9D6F2" />
         {/* River Usk */}
-        <path d="M250 0 C 270 60, 215 90, 245 140 S 300 210, 270 300" fill="none" stroke="#9CC3CB" strokeWidth="34" strokeLinecap="round" />
-        <path d="M250 0 C 270 60, 215 90, 245 140 S 300 210, 270 300" fill="none" stroke="#BFDDE2" strokeWidth="26" strokeLinecap="round" />
+        <path d="M250 0 C 270 60, 215 90, 245 140 S 300 210, 270 300" fill="none" stroke="#8FB0FF" strokeWidth="34" strokeLinecap="round" />
+        <path d="M250 0 C 270 60, 215 90, 245 140 S 300 210, 270 300" fill="none" stroke="#C9D6F2" strokeWidth="26" strokeLinecap="round" />
         {/* Transporter Bridge */}
-        <g stroke="#10242B" strokeWidth="2" fill="none" strokeLinecap="round">
+        <g stroke="#0B1B3A" strokeWidth="2" fill="none" strokeLinecap="round">
           <path d="M196 232 V150 M218 232 V150 M196 150 H218 M196 170 L218 150 M196 190 L218 170 M196 210 L218 190" />
           <path d="M298 214 V132 M320 214 V132 M298 132 H320 M298 152 L320 132 M298 172 L320 152 M298 192 L320 172" />
           <path d="M196 150 H320" strokeWidth="3" />
           <path d="M257 150 V176" strokeWidth="1.5" />
         </g>
-        <rect x="249" y="176" width="16" height="7" rx="1.5" fill="#F0B429" stroke="#10242B" strokeWidth="1.2" />
-        <text x="258" y="262" textAnchor="middle" fontSize="11" fill="#1F5C66" fontWeight="600">River Usk</text>
-        <text x="86" y="120" textAnchor="middle" fontSize="10" fill="#4a6870">Newport city centre</text>
-        <text x="410" y="128" textAnchor="middle" fontSize="10" fill="#4a6870">Maindee</text>
+        <rect x="249" y="176" width="16" height="7" rx="1.5" fill="#FFB82E" stroke="#0B1B3A" strokeWidth="1.2" />
+        <text x="258" y="262" textAnchor="middle" fontSize="11" fill="#2343D6" fontWeight="600">River Usk</text>
+        <text x="86" y="120" textAnchor="middle" fontSize="10" fill="#5A6A8F">Newport city centre</text>
+        <text x="410" y="128" textAnchor="middle" fontSize="10" fill="#5A6A8F">Maindee</text>
         <Pin x={118} y={102} n={3} cls="pin-drop-3" />
         <Pin x={372} y={96} n={2} cls="pin-drop-2" />
         <Pin x={160} y={196} n={1} cls="pin-drop-1" you />
