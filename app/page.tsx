@@ -8,6 +8,10 @@ import Pricing from '@/components/Pricing';
 import TrustBar from '@/components/TrustBar';
 import Icon, { SERVICE_ICON } from '@/components/Icons';
 import { ProfileMock, SearchConsoleMock, AiAnswerMock } from '@/components/Mockups';
+import Toolkit from '@/components/Toolkit';
+import EntityMap from '@/components/EntityMap';
+import Compare from '@/components/Compare';
+import { IndustryPanels, AreaPanels } from '@/components/Panels';
 import AuditForm from '@/components/AuditForm';
 import { PROOF } from '@/lib/proof';
 import { SERVICES, AREAS, INDUSTRIES, INDUSTRY_GROUPS, ZONES, areasByZone, HOME_FAQS, TOOLS, POSTS, waLink } from '@/lib/site';
@@ -33,19 +37,19 @@ export default function Home() {
       {/* Hero */}
       <section className="hero-grid relative overflow-hidden bg-night text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-usk/45 blur-[120px]" aria-hidden />
-        <div className="wrap relative grid items-center gap-12 pb-28 pt-12 md:grid-cols-[1.1fr_0.9fr] md:pb-32 md:pt-20">
+        <div className="wrap relative grid items-center gap-10 pb-24 pt-10 md:grid-cols-[1.25fr_0.75fr] md:pb-28 md:pt-12">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/80">
               <Icon name="pin" size={16} className="text-bridge" /> Remote SEO specialist for Newport, Wales
             </p>
-            <h1 className="mt-6 font-display text-[2.55rem] font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-[3.2rem]">
+            <h1 className="mt-6 font-display text-[2.3rem] font-extrabold leading-[1.06] tracking-tight sm:text-[2.7rem] lg:text-[3rem]">
               Newport SEO specialist for businesses that want more calls from Google Maps and AI search.
             </h1>
-            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-white/75">
+            <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-white/75">
               Croeso! I am Nawab Khan. When someone in Newport (Casnewydd) searches for what you sell, I help make sure your name is the one
               they see, and the one they call.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={waLink('Hi Nawab, I would like a free local SEO audit for my Newport business.')} className="btn btn-cta">
                 <Icon name="whatsapp" size={20} /> Get a free audit on WhatsApp
               </a>
@@ -54,7 +58,7 @@ export default function Home() {
             <p className="mt-4 text-sm text-white/55">Free. No sign-up. No long contract.</p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[420px] md:max-w-none">
+          <div className="relative mx-auto w-full max-w-[360px] md:ml-auto md:mr-4">
             <span className="absolute -left-6 top-1/2 hidden -translate-y-1/2 -rotate-90 text-xs font-semibold tracking-widest text-white/40 lg:block" aria-hidden>NEWPORT · WALES · UK</span>
             <div className="absolute -right-2 top-24 md:-right-5 h-[80%] w-[80%] rounded-full bg-bridge" aria-hidden />
             <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] border-4 border-night shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)]">
@@ -65,7 +69,7 @@ export default function Home() {
                 height={750}
                 priority
                 sizes="(min-width: 768px) 460px, 90vw"
-                className="aspect-[4/5] w-full object-cover object-[62%_50%]"
+                className="aspect-[4/4.6] w-full object-cover object-[62%_50%]"
               />
             </div>
             <div className="absolute -left-3 bottom-6 w-[230px] rounded-2xl bg-white p-3.5 text-ink shadow-2xl sm:-left-8" aria-hidden>
@@ -101,14 +105,7 @@ export default function Home() {
         <p className="sr-only">Local SEO, Google Business Profile, AI search, Google Ads, keyword research, technical SEO, content and links.</p>
       </section>
 
-      <section className="wrap mt-10" aria-label="Tools used">
-        <p className="text-sm font-medium text-ink/60">The tools I use every week</p>
-        <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
-          {TOOLS.map((t) => (
-            <li key={t} className="font-display text-xl font-bold text-ink/45">{t}</li>
-          ))}
-        </ul>
-      </section>
+      <Toolkit />
 
       {/* Hook / problem */}
       <section className="wrap mt-28 grid items-center gap-10 md:grid-cols-[1fr_1.1fr]">
@@ -210,7 +207,7 @@ export default function Home() {
       </section>
 
       {/* Promises */}
-      <section className="mt-28 bg-night py-20 text-white"><div className="wrap">
+      <section className="mt-28 bg-white py-20"><div className="wrap">
         <h2 className="max-w-[24ch] font-display text-3xl font-extrabold leading-tight sm:text-4xl">What you can hold me to</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
@@ -221,10 +218,10 @@ export default function Home() {
             ['Reports you can read', 'Calls and enquiries first, rankings second, and every change explained in plain words.'],
             ['You talk to me', 'The person doing the work is the person you speak to. No middle-man.'],
           ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl border border-white/10 bg-white/[.04] p-6">
+            <div key={t} className="rounded-2xl card p-6">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-mint/15 text-mint"><Icon name="shield" size={20} /></span>
               <h3 className="mt-4 font-display text-lg font-bold">{t}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/70">{d}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{d}</p>
             </div>
           ))}
         </div>
@@ -288,50 +285,27 @@ export default function Home() {
       </section>
 
       {/* Industries */}
-      <section className="wrap mt-28">
-        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Who I help</h2>
-        <p className="mt-3 max-w-[60ch] text-ink/75">
-          A dentist and a plumber do not get found the same way. So each type of business has its own page, with the rules that apply to it.
-        </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {INDUSTRY_GROUPS.map((g) => (
-            <div key={g}>
-              <h3 className="font-display text-lg font-bold">{g}</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {INDUSTRIES.filter((i) => i.group === g).map((i) => (
-                  <li key={i.slug}>
-                    <Link href={`/industries/${i.slug}`} className="chip">
-                      {i.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <section className="mt-28 bg-white py-20">
+        <div className="wrap">
+          <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Who I help</h2>
+          <p className="mt-3 max-w-[62ch] text-ink/75">
+            A dentist and a plumber do not get found the same way. So each type of business has its own page, with the searches customers use and the rules that apply.
+          </p>
+          <IndustryPanels />
+          <p className="mt-6 text-ink/70">Do not see your trade? <Link href="/contact" className="font-semibold text-usk underline underline-offset-4">Ask me</Link>. The method works for any business that serves a local area.</p>
         </div>
       </section>
+
+      <EntityMap />
 
       {/* Areas */}
       <section className="wrap mt-28">
         <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Every corner of Newport</h2>
-        <p className="mt-3 max-w-[60ch] text-ink/75">People search by neighbourhood. So each of these {AREAS.length} areas has its own page, with its own tips.</p>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {ZONES.map((z) => (
-            <div key={z}>
-              <h3 className="font-display text-lg font-bold">{z} Newport</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {areasByZone(z).map((a) => (
-                  <li key={a.slug}>
-                    <Link href={`/areas/${a.slug}`} className="chip">
-                      {a.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <p className="mt-3 max-w-[62ch] text-ink/75">People search by neighbourhood, so each of these {AREAS.length} areas has its own page with its own tips.</p>
+        <AreaPanels />
       </section>
+
+      <Compare />
 
       {/* Real testimonials, only if added */}
       {PROOF.testimonials.length > 0 && (
