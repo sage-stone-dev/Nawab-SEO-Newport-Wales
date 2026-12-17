@@ -4,12 +4,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#10242B',
-        paper: '#F4F6F5',
-        mist: '#DCE5E4',
-        usk: '#1F5C66',
-        pin: '#D7263D',
-        bridge: '#F0B429',
+        // Brand palette: Midnight + Royal + Saffron
+        ink: '#0B1B3A',      // midnight: text and dark sections
+        night: '#07122A',    // deepest dark
+        paper: '#F5F7FB',    // page background
+        mist: '#E4EAF6',     // soft panels and hovers
+        usk: '#2343D6',      // royal blue: links, accents
+        pin: '#E5383B',      // map-pin red: used sparingly
+        bridge: '#FFB82E',   // saffron: buttons on dark, stars
+        sky: '#8FB0FF',      // light blue on dark backgrounds
+        mint: '#12B886',     // positive / success
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],

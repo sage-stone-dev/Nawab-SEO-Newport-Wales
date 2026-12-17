@@ -64,3 +64,22 @@ Set these in **`lib/proof.ts`**. The 4.7 rating is already filled in, but it sta
 - "Example only" illustrations of a profile, a report, an AI answer, an audit and a keyword sheet
 - Security headers, RSS feed (`/feed.xml`), web manifest and page-type schema (About, Contact, Collection)
 - Photos: `public/nawab-khan-work.webp` (45 KB) and `public/nawab-khan.webp` (13 KB), both under 100 KB
+
+
+## Name, URL and domain (personal portfolio)
+
+- Site name used everywhere: **Nawab Khan | SEO Specialist** (`SITE.brand` in `lib/site.ts`).
+- In Vercel: Project > Settings > General > rename the project to `nawab-khan` (gives `nawab-khan.vercel.app`).
+  Better: buy a personal domain such as `nawabkhan.com`, `nawabkhan.co.uk` or `nawabkhan.dev`, add it under Settings > Domains.
+- Then add the env var `NEXT_PUBLIC_SITE_URL=https://yourdomain.com` and redeploy. Canonicals, sitemap and schema follow it.
+  Without it, the site uses Vercel's own production URL automatically.
+
+## Brand pack
+
+`public/brand/` holds the logo mark (SVG + PNG), horizontal logos (dark and white text), a 400px social avatar and a 1584x396 LinkedIn banner.
+Favicon files: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png`.
+
+## CTA popup
+
+`components/CtaPopup.tsx`. Opens after ~40s, a 60% scroll, or (desktop) when the mouse leaves the window; never on first load, never on
+/contact, /free-checklist, /privacy. Closing it hides it for 7 days. Change the delay or days at the top of the file.
