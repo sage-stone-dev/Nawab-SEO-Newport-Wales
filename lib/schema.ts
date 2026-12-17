@@ -110,6 +110,13 @@ export const pageSchema = (
   inLanguage: 'en-GB',
   isPartOf: { '@id': `${SITE.url}/#website` },
   about: { '@id': `${SITE.url}/#business` },
+  mentions: [
+    NEWPORT,
+    { '@type': 'Thing', name: 'Google Business Profile', sameAs: 'https://en.wikipedia.org/wiki/Google_Business_Profile' },
+    { '@type': 'Thing', name: 'Local search engine optimisation', sameAs: 'https://en.wikipedia.org/wiki/Local_search_engine_optimization' },
+    { '@type': 'Thing', name: 'Knowledge Graph', sameAs: 'https://en.wikipedia.org/wiki/Google_Knowledge_Graph' },
+    { '@type': 'Thing', name: 'Google AI Overviews', sameAs: 'https://en.wikipedia.org/wiki/AI_Overviews' },
+  ],
   author: { '@id': `${SITE.url}/#person` },
   dateModified: SITE.updated,
   primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE.url}/nawab-khan-work.webp` },
