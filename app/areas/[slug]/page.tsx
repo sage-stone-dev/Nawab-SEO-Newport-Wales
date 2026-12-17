@@ -96,7 +96,7 @@ export default async function AreaPage({ params }: P) {
         <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/85">{a.intro}</p>
 
         {/* Story */}
-        <div className="mt-8 max-w-[68ch] rounded-2xl bg-white p-6 shadow-[inset_4px_0_0_#D7263D]">
+        <div className="mt-8 max-w-[68ch] rounded-2xl bg-white p-6 shadow-[inset_4px_0_0_#E5383B]">
           <p className="font-display text-sm font-bold text-pin">Picture this (an example, not a real client)</p>
           <p className="mt-2 text-[17px] leading-relaxed">{a.story}</p>
         </div>
