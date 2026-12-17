@@ -26,7 +26,7 @@ export default function IndustriesPage() {
             <h2 className="font-display text-2xl font-bold">{g}</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {INDUSTRIES.filter((i) => i.group === g).map((i) => (
-                <Link key={i.slug} href={`/industries/${i.slug}`} className="rounded-2xl bg-white p-6 hover:bg-mist">
+                <Link key={i.slug} href={`/industries/${i.slug}`} className="card card-hover p-6">
                   <h3 className="font-display text-xl font-bold">SEO for {i.name.toLowerCase()}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink/75">{i.intro}</p>
                 </Link>
