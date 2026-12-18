@@ -7,7 +7,7 @@ import AuthorBox from '@/components/AuthorBox';
 import { SRC } from '@/lib/sources';
 import FaqList from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
-import { INDUSTRIES, SERVICES, AREAS, SITE } from '@/lib/site';
+import { INDUSTRIES, SERVICES, AREAS, SITE, waLink } from '@/lib/site';
 import { graph, faqSchema, breadcrumbSchema, abs } from '@/lib/schema';
 
 type P = { params: Promise<{ slug: string }> };
@@ -76,7 +76,13 @@ export default async function IndustryPage({ params }: P) {
             <FaqList faqs={faqs} />
           </div>
 
-          <aside className="h-fit rounded-2xl bg-white p-6">
+          <aside className="h-fit space-y-8 lg:sticky lg:top-24">
+            <div className="hero-grid relative overflow-hidden rounded-3xl bg-night p-6 text-white">
+              <p className="font-display text-xl font-extrabold leading-tight">Get found by more Newport customers</p>
+              <p className="mt-2 text-[15px] text-white/75">Free audit for {i.name.toLowerCase()}. Send your link and I will reply with the fixes in order.</p>
+              <a href={waLink(`Hi Nawab, I run a ${i.singular} business in Newport and would like a free audit.`)} className="btn btn-cta mt-5 w-full">WhatsApp me</a>
+            </div>
+            <div>
             <h2 className="font-display text-lg font-bold">Core services</h2>
             <ul className="mt-3 space-y-2">
               {SERVICES.slice(0, 3).map((s) => (
@@ -84,18 +90,23 @@ export default async function IndustryPage({ params }: P) {
               ))}
               <li><Link className="font-medium text-usk underline underline-offset-4" href="/services/seo-audit">Free SEO audit</Link></li>
             </ul>
-            <h2 className="mt-8 font-display text-lg font-bold">Related industries</h2>
+            </div>
+            <div>
+            <h2 className="font-display text-lg font-bold">Related industries</h2>
             <ul className="mt-3 space-y-2">
               {INDUSTRIES.filter((x) => x.group === i.group && x.slug !== i.slug).slice(0, 4).map((x) => (
                 <li key={x.slug}><Link className="font-medium text-usk underline underline-offset-4" href={`/industries/${x.slug}`}>{x.name}</Link></li>
               ))}
             </ul>
-            <h2 className="mt-8 font-display text-lg font-bold">Areas</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            </div>
+            <div>
+            <h2 className="font-display text-lg font-bold">Areas</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[15px]">
               {AREAS.slice(0, 10).map((a) => (
-                <li key={a.slug}><Link href={`/areas/${a.slug}`} className="inline-flex min-h-[40px] items-center rounded-full bg-paper px-4 text-sm font-medium hover:bg-mist">{a.name}</Link></li>
+                <li key={a.slug}><Link href={`/areas/${a.slug}`} className="text-ink/70 hover:text-usk hover:underline">{a.name}</Link></li>
               ))}
             </ul>
+            </div>
           </aside>
         </div>
         <AuthorBox note="I write these pages so you know what works in your line of work." />
