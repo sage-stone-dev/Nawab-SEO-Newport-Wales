@@ -1,3 +1,4 @@
+import ResultsProof from '@/components/ResultsProof';
 import PageHeader from '@/components/PageHeader';
 import type { Metadata } from 'next';
 import Cta from '@/components/Cta';
@@ -14,9 +15,10 @@ export default function CaseStudies() {
   return (
     <>
       <PageHeader title={<>Real results, shown with real numbers</>} intro={<>
-          Every case study uses real numbers from Google Search Console and Google Business Profile. The client always says yes first.
+          Every number here comes from Google Search Console or Google Business Profile. Client results are shown only when the client says yes.
         </>} />
-      <section className="wrap pt-12">
+      <ResultsProof link={false} flush />
+      <section className="wrap pt-14">
 
         {CASE_STUDIES.length === 0 ? (
           <div className="mt-10 grid gap-6 md:grid-cols-2">
