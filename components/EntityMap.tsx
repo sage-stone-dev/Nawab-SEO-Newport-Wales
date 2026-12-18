@@ -19,7 +19,7 @@ export default function EntityMap() {
         vouches for you. Specialists call these connected facts <strong>entities</strong>. The clearer and more consistent the picture, the easier it is for Google
         Maps and AI answers to name you.
       </p>
-      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-9 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         <div className="hero-grid rounded-3xl bg-night p-6 text-white sm:col-span-2 lg:col-span-3 lg:flex lg:items-center lg:justify-between lg:gap-6">
           <div>
             <p className="text-sm font-semibold text-bridge">At the centre</p>
@@ -28,7 +28,7 @@ export default function EntityMap() {
           <p className="mt-3 max-w-[60ch] text-white/75 lg:mt-0">Every card below is a group of facts that should point back to you, and agree with each other. My job is to make them match.</p>
         </div>
         {NODES.map((n) => (
-          <div key={n.title} className="card p-6">
+          <div key={n.title} className="border-t-2 border-ink pt-5">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-usk/10 text-usk"><Icon name={n.icon} size={20} /></span>
               <h3 className="font-display text-xl font-bold">{n.title}</h3>

@@ -6,7 +6,7 @@ import Icon from '@/components/Icons';
 import { waLink } from '@/lib/site';
 
 // A polite popup, not an intrusive one (Google penalises pop-ups that cover content on arrival):
-// - never on first load: waits for ~40s on the page, a deep scroll, or (desktop) the mouse leaving the window
+// - never on first load: waits for ~15s on the page, a 35% scroll, or (desktop) the mouse leaving the window
 // - never on the contact, checklist and privacy pages
 // - closes with Esc, the backdrop or the X, then stays away for 7 days
 // - on phones it is a small bottom sheet, not a full-screen takeover
@@ -40,10 +40,10 @@ export default function CtaPopup() {
       lastFocus.current = document.activeElement as HTMLElement;
       setOpen(true);
     };
-    const timer = window.setTimeout(show, 40000);
+    const timer = window.setTimeout(show, 15000);
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (h > 0 && window.scrollY / h > 0.6) show();
+      if (h > 0 && window.scrollY / h > 0.35) show();
     };
     const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && window.scrollY > 300) show(); };
     window.addEventListener('scroll', onScroll, { passive: true });
