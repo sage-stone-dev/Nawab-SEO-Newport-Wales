@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Cta from '@/components/Cta';
@@ -23,12 +24,11 @@ export default function AreasPage() {
   return (
     <>
       <JsonLd data={graph(pageSchema('CollectionPage', '/areas', 'Local SEO across Newport neighbourhoods', 'Local SEO for every part of Newport.'), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Areas', path: '/areas' }]))} />
-      <section className="wrap pt-12">
-        <h1 className="max-w-[22ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">Local SEO across every part of Newport</h1>
-        <p className="mt-5 max-w-[64ch] text-lg text-ink/80">
+      <PageHeader title={<>Local SEO across every part of Newport</>} intro={<>
           Newport customers search by neighbourhood, such as &quot;electrician Rogerstone&quot; or &quot;cafe Caerleon&quot;. Here are {AREAS.length} areas
           I cover, grouped by where they sit in the city. Each page covers how people search there and how a local business can show up.
-        </p>
+        </>} />
+      <section className="wrap pt-12">
         {ZONES.map((z) => (
           <div key={z} className="mt-12">
             <h2 className="font-display text-2xl font-bold">{z} Newport</h2>
