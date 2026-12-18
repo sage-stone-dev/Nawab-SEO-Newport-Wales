@@ -28,15 +28,15 @@ export default function About() {
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
         )}
       />
-      <section className="wrap grid items-center gap-8 pt-12 md:grid-cols-[1.1fr_1fr]">
+      <section className="hero-grid bg-night text-white"><div className="wrap grid items-center gap-8 pb-14 pt-12 md:grid-cols-[1.1fr_1fr]">
         <div>
           <h1 className="max-w-[18ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">Hi, I&apos;m Nawab. Nice to meet you.</h1>
-          <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-ink/80">
+          <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-white/75">
             I help local businesses get found on Google Maps and in AI answers. I do it with plain words, honest reports and no tricks.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href={waLink('Hi Nawab, I found your website and would like to talk about my Newport business.')} className="btn btn-wa">WhatsApp me</a>
-            <a href={`mailto:${SITE.email}`} className="btn btn-ghost">Email me</a>
+            <a href={waLink('Hi Nawab, I found your website and would like to talk about my Newport business.')} className="btn btn-cta">WhatsApp me</a>
+            <a href={`mailto:${SITE.email}`} className="btn btn-outline-light">Email me</a>
           </div>
         </div>
         <Image
@@ -48,7 +48,7 @@ export default function About() {
           sizes="(min-width: 768px) 480px, 100vw"
           className="w-full rounded-3xl object-cover"
         />
-      </section>
+      </div></section>
 
       <TrustBar />
 
