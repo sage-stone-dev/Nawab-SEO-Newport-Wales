@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import type { Metadata } from 'next';
 import Cta from '@/components/Cta';
 import JsonLd from '@/components/JsonLd';
@@ -36,11 +37,10 @@ export default function Glossary() {
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Glossary', path: '/glossary' }]),
         )}
       />
-      <section className="wrap pt-12">
-        <h1 className="max-w-[24ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">Local SEO glossary</h1>
-        <p className="mt-5 max-w-[62ch] text-lg text-ink/80">
+      <PageHeader title={<>Local SEO glossary</>} intro={<>
           The terms you will hear when working on Google Maps, Google Business Profile and AI search, explained in plain English.
-        </p>
+        </>} />
+      <section className="wrap pt-12">
         <dl className="mt-10 max-w-3xl divide-y divide-ink/15 border-y border-ink/15">
           {GLOSSARY.map((g) => (
             <div key={g.term} id={slug(g.term)} className="scroll-mt-24 py-6">
