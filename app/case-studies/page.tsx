@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import type { Metadata } from 'next';
 import Cta from '@/components/Cta';
 import { CASE_STUDIES } from '@/lib/case-studies';
@@ -12,11 +13,10 @@ export const metadata: Metadata = {
 export default function CaseStudies() {
   return (
     <>
-      <section className="wrap pt-12">
-        <h1 className="max-w-[20ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">Real results, shown with real numbers</h1>
-        <p className="mt-5 max-w-[62ch] text-lg text-ink/80">
+      <PageHeader title={<>Real results, shown with real numbers</>} intro={<>
           Every case study uses real numbers from Google Search Console and Google Business Profile. The client always says yes first.
-        </p>
+        </>} />
+      <section className="wrap pt-12">
 
         {CASE_STUDIES.length === 0 ? (
           <div className="mt-10 grid gap-6 md:grid-cols-2">
