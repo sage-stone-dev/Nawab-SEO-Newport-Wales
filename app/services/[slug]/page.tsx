@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -64,15 +65,8 @@ export default async function ServicePage({ params }: P) {
           ]),
         )}
       />
-      <article className="wrap pt-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-ink/60">
-          <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/services" className="hover:text-ink">Services</Link> / {s.title}
-        </nav>
-        <h1 className="mt-4 max-w-[22ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">{s.h1}</h1>
-        <div className="mt-6 max-w-[62ch] rounded-2xl bg-white p-5 shadow-[inset_4px_0_0_#2343D6]">
-          <p className="font-display text-sm font-bold text-usk">In short</p>
-          <p className="mt-1 text-lg leading-relaxed">{s.short}</p>
-        </div>
+      <PageHeader crumbs={[{ label: 'Services', href: '/services' }, { label: s.title }]} title={s.h1} intro={s.short} />
+      <article className="wrap pt-12">
         <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/85">{s.intro}</p>
 
         <div className="mt-12 grid gap-10 md:grid-cols-[1.3fr_1fr]">
