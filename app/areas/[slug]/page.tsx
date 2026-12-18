@@ -1,4 +1,5 @@
 import PageHeader from '@/components/PageHeader';
+import Icon from '@/components/Icons';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -90,35 +91,37 @@ export default async function AreaPage({ params }: P) {
         )}
       />
       <PageHeader crumbs={[{ label: 'Areas', href: '/areas' }, { label: a.name }]} title={<>Local SEO for {a.name} businesses</>} intro={a.intro} />
-      <article className="wrap pt-12">
+      {/* Story band */}
+      <section className="bg-bridge/20 py-12">
+        <div className="wrap grid gap-6 md:grid-cols-[auto_1fr] md:items-start md:gap-10">
+          <p className="font-display text-sm font-bold text-[#8A5A00] md:w-44">Picture this<span className="block font-medium text-ink/60">An example, not a real client</span></p>
+          <p className="max-w-[60ch] font-display text-xl font-semibold leading-snug sm:text-2xl">{a.story}</p>
+        </div>
+      </section>
 
-        {/* Story */}
-        <div className="mt-8 max-w-[68ch] rounded-2xl bg-white p-6 shadow-[inset_4px_0_0_#E5383B]">
-          <p className="font-display text-sm font-bold text-pin">Picture this (an example, not a real client)</p>
-          <p className="mt-2 text-[17px] leading-relaxed">{a.story}</p>
+      <article className="wrap pt-14">
+        {/* Searches */}
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold sm:text-3xl">What do people in {a.name} type into Google?</h2>
+            <p className="mt-3 max-w-[52ch] leading-relaxed text-ink/80">
+              People rarely search for a company name. They type what they need and where they are. In {a.name} ({a.postcodes}), that can look like this.
+              If your profile and website do not match words like these, the customer finds someone else.
+            </p>
+          </div>
+          <ul className="divide-y divide-ink/10 border-y border-ink/10">
+            {a.searches.map((q) => (
+              <li key={q} className="flex items-center gap-3 py-3 text-lg font-medium"><Icon name="search" size={18} className="shrink-0 text-usk" />{q}</li>
+            ))}
+          </ul>
         </div>
 
-        {/* Searches */}
-        <h2 className="mt-12 font-display text-2xl font-bold">What do people in {a.name} type into Google?</h2>
-        <p className="mt-3 max-w-[62ch] leading-relaxed text-ink/80">
-          People rarely search for a company name. They type what they need and where they are. In {a.name} ({a.postcodes}), that can look like this:
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {a.searches.map((s) => (
-            <li key={s} className="rounded-full border border-ink/15 bg-white px-4 py-2 text-[15px] font-medium">&quot;{s}&quot;</li>
-          ))}
-        </ul>
-        <p className="mt-4 max-w-[62ch] leading-relaxed text-ink/80">
-          If your profile and website do not match words like these, the customer finds someone else. It is as simple as that.
-        </p>
-
         {/* Tips */}
-        <h2 className="mt-12 font-display text-2xl font-bold">3 quick wins for {a.name}</h2>
+        <h2 className="mt-14 font-display text-2xl font-extrabold sm:text-3xl">3 quick wins for {a.name}</h2>
         <p className="mt-3 max-w-[62ch] text-ink/80">You can try these this week, even before you talk to me.</p>
-        <ul className="mt-5 grid gap-3 md:grid-cols-3">
+        <ul className="mt-6 grid gap-8 md:grid-cols-3">
           {a.tips.map((t) => (
-            <li key={t} className="flex gap-3 rounded-2xl bg-white p-5 leading-relaxed">
-              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-usk" aria-hidden />
+            <li key={t} className="border-t-2 border-ink pt-4 leading-relaxed">
               {t}
             </li>
           ))}
@@ -141,7 +144,7 @@ export default async function AreaPage({ params }: P) {
             <li>Make your name, address and phone match on the sites that matter</li>
             <li>Send you a monthly report that starts with calls and enquiries</li>
           </ul>
-          <p className="rounded-xl bg-white p-4 text-[15px]">
+          <p className="rounded-xl bg-mist p-4 text-[15px]">
             A quick honest note: this page is an example of how local search works in {a.name}. Every business is different, and nobody can promise a
             top spot on Google. Your results depend on your business, your competition and the work you put in.
           </p>
