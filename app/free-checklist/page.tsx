@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import type { Metadata } from 'next';
 import Checklist from '@/components/Checklist';
 import Cta from '@/components/Cta';
@@ -16,12 +17,11 @@ export default function FreeChecklist() {
   return (
     <>
       <JsonLd data={graph(breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Free checklist', path: '/free-checklist' }]))} />
-      <section className="wrap pt-12">
-        <h1 className="max-w-[22ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">How well does Google know your business? Find out in 2 minutes.</h1>
-        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink/80">
+      <PageHeader title={<>How well does Google know your business? Find out in 2 minutes.</>} intro={<>
           Tick what you have already done. You get a score out of 13 and the first thing to fix. It is free and you do not need to sign up.
           This is the same list I start from when I check a business for real.
-        </p>
+        </>} />
+      <section className="wrap pt-12">
         <div className="mt-10"><Checklist /></div>
       </section>
 
