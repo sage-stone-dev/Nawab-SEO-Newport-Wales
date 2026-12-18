@@ -51,6 +51,21 @@ export default function Contact() {
         </div>
         <AuditForm />
       </section>
+      <section className="wrap mt-16" aria-labelledby="where-h">
+        <h2 id="where-h" className="font-display text-2xl font-extrabold">The area I work in</h2>
+        <p className="mt-2 max-w-[62ch] text-ink/75">I work online from Pakistan, so there is no shop to visit. Everything happens on WhatsApp, email and video calls. My focus is Newport and the area around it.</p>
+        <div className="mt-6 overflow-hidden rounded-3xl border border-ink/10 shadow-[0_12px_32px_-18px_rgba(11,27,58,.25)]">
+          <iframe
+            title="Map of Newport, Wales, the area Nawab Khan works in"
+            src="https://maps.google.com/maps?q=Newport,+Wales&z=11&output=embed"
+            width="100%"
+            height="360"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block border-0"
+          />
+        </div>
+      </section>
     </>
   );
 }
