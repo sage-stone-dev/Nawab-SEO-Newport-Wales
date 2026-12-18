@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -51,12 +52,8 @@ export default async function Post({ params }: P) {
           ]),
         )}
       />
-      <article className="wrap pt-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-ink/60">
-          <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/blog" className="hover:text-ink">Blog</Link>
-        </nav>
-        <h1 className="mt-4 max-w-[24ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">{p.title}</h1>
-        <p className="mt-3 text-sm text-ink/60">Written by {SITE.name} · Last updated {SITE.updated}</p>
+      <PageHeader crumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Guide' }]} title={p.title}><p className="mt-4 text-sm text-white/60">Written by {SITE.name} · Last updated {SITE.updated}</p></PageHeader>
+      <article className="wrap pt-12">
         <div className="prose-lite mt-8 text-[17px]">
           {p.sections.map((s) => (
             <section key={s.h} className="mb-8">
