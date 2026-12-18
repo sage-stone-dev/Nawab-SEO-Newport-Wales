@@ -7,7 +7,7 @@ function Frame({ title, children, caption }: { title: string; children: React.Re
       <div className="flex items-center gap-2 border-b border-ink/10 bg-paper px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-pin/70" /><span className="h-2.5 w-2.5 rounded-full bg-bridge/80" /><span className="h-2.5 w-2.5 rounded-full bg-usk/60" />
         <span className="ml-2 truncate text-xs font-semibold text-ink/60">{title}</span>
-        <span className="ml-auto shrink-0 rounded bg-ink px-2 py-0.5 text-[10px] font-semibold text-paper">Example only</span>
+        <span className="ml-auto shrink-0 rounded-full bg-mist px-2 py-0.5 text-[10px] font-medium text-ink/55">Example only</span>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
       <figcaption className="border-t border-ink/10 px-4 py-2.5 text-xs text-ink/60">{caption ?? 'Illustration with sample numbers. Not a real client result.'}</figcaption>
