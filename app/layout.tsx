@@ -5,6 +5,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CtaPopup from '@/components/CtaPopup';
+import FloatingCta from '@/components/FloatingCta';
 import StickyBar from '@/components/StickyBar';
 import JsonLd from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <StickyBar />
         <CtaPopup />
+        <FloatingCta />
       </body>
     </html>
   );

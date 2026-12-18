@@ -8,6 +8,8 @@ import Pricing from '@/components/Pricing';
 import TrustBar from '@/components/TrustBar';
 import Icon, { SERVICE_ICON } from '@/components/Icons';
 import { ProfileMock, SearchConsoleMock, AiAnswerMock } from '@/components/Mockups';
+import SearchDemo from '@/components/SearchDemo';
+import ServiceRows from '@/components/ServiceRows';
 import Toolkit from '@/components/Toolkit';
 import EntityMap from '@/components/EntityMap';
 import Compare from '@/components/Compare';
@@ -72,15 +74,7 @@ export default function Home() {
                 className="aspect-[4/4.6] w-full object-cover object-[62%_50%]"
               />
             </div>
-            <div className="absolute -left-3 bottom-6 w-[230px] rounded-2xl bg-white p-3.5 text-ink shadow-2xl sm:-left-8" aria-hidden>
-              <p className="text-[11px] font-semibold text-ink/50">Example only: map results</p>
-              {[['Your business', true], ['Competitor A', false], ['Competitor B', false]].map(([n, you], i) => (
-                <div key={String(n)} className={`mt-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5 ${you ? 'bg-bridge/25' : ''}`}>
-                  <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${you ? 'bg-pin text-white' : 'bg-mist text-ink'}`}>{i + 1}</span>
-                  <span className="text-sm font-semibold">{n}</span>
-                </div>
-              ))}
-            </div>
+            <div className="absolute -left-4 bottom-6 sm:-left-14"><SearchDemo /></div>
             <div className="absolute -right-2 -top-4 rounded-2xl bg-bridge px-4 py-3 text-ink shadow-xl sm:-right-5" aria-hidden>
               <p className="font-display text-3xl font-extrabold leading-none">{PROOF.yearsExperience}</p>
               <p className="text-xs font-semibold">years in local SEO</p>
@@ -146,39 +140,9 @@ export default function Home() {
 
       {/* Services */}
       <section className="wrap mt-28">
-        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">My two main jobs</h2>
-        <p className="mt-3 max-w-[60ch] text-ink/75">Most Newport businesses get the biggest boost from sorting these two things out first.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {SERVICES.slice(0, 2).map((s, i) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className={`group flex flex-col justify-between rounded-3xl p-7 transition-transform duration-200 hover:-translate-y-1 sm:p-9 ${i === 0 ? 'bg-night text-white' : 'bg-gradient-to-br from-usk to-[#16327A] text-white'}`}
-            >
-              <div>
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-bridge text-ink"><Icon name={SERVICE_ICON[s.slug] ?? 'check'} size={26} /></span>
-                <h3 className="mt-5 font-display text-2xl font-extrabold sm:text-3xl">{s.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/80">{s.short}</p>
-                <ul className="mt-5 space-y-2.5 text-[15px] text-white/90">
-                  {s.includes.slice(0, 4).map((x) => (
-                    <li key={x} className="flex gap-3"><Icon name="check" size={18} className="mt-0.5 shrink-0 text-bridge" />{x}</li>
-                  ))}
-                </ul>
-              </div>
-              <span className="mt-8 inline-flex items-center gap-2 font-semibold text-bridge">See how it works <Icon name="arrow" size={18} className="transition-transform group-hover:translate-x-1" /></span>
-            </Link>
-          ))}
-        </div>
-        <h3 className="mt-14 font-display text-2xl font-extrabold">Other ways I can help</h3>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.slice(2).map((s) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="card card-hover p-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-usk/10 text-usk"><Icon name={SERVICE_ICON[s.slug] ?? 'check'} /></span>
-              <h4 className="mt-4 font-display text-xl font-bold">{s.title}</h4>
-              <p className="mt-2 leading-relaxed text-ink/75">{s.short}</p>
-            </Link>
-          ))}
-        </div>
+        <h2 className="font-display text-3xl font-extrabold sm:text-4xl">What I can do for you</h2>
+        <p className="mt-3 max-w-[60ch] text-ink/75">Most Newport businesses get the biggest boost from the first two. The rest are there when you need them.</p>
+        <ServiceRows />
       </section>
 
       {/* AI search */}
@@ -209,7 +173,7 @@ export default function Home() {
       {/* Promises */}
       <section className="mt-28 bg-white py-20"><div className="wrap">
         <h2 className="max-w-[24ch] font-display text-3xl font-extrabold leading-tight sm:text-4xl">What you can hold me to</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {[
             ['No promises of number one', 'Nobody controls Google, so nobody can promise a spot. I promise a clear plan, honest reports and steady work.'],
             ['No fake reviews. Ever.', 'Only real reviews, asked for in ways Google allows. Fake ones can get your profile removed.'],
@@ -218,9 +182,8 @@ export default function Home() {
             ['Reports you can read', 'Calls and enquiries first, rankings second, and every change explained in plain words.'],
             ['You talk to me', 'The person doing the work is the person you speak to. No middle-man.'],
           ].map(([t, d]) => (
-            <div key={t} className="rounded-2xl card p-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-mint/15 text-mint"><Icon name="shield" size={20} /></span>
-              <h3 className="mt-4 font-display text-lg font-bold">{t}</h3>
+            <div key={t} className="border-t-2 border-ink pt-5">
+              <h3 className="flex items-center gap-2.5 font-display text-xl font-extrabold"><Icon name="shield" size={20} className="shrink-0 text-mint" />{t}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{d}</p>
             </div>
           ))}
@@ -231,14 +194,14 @@ export default function Home() {
       <section className="wrap mt-28">
         <h2 className="font-display text-3xl font-extrabold sm:text-4xl">How it works</h2>
         <p className="mt-3 max-w-[60ch] text-ink/75">Four steps. Nothing gets changed until you have seen what I found.</p>
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ['Audit', 'I check your Google profile, your website and the three businesses beating you today.'],
             ['Plan', 'I research what people type, then hand you a short list of fixes. Quick wins go first.'],
             ['Fix', 'I sort out the profile, tidy the website and write the pages that are missing.'],
             ['Grow', 'Every month you get a simple report: calls, clicks and what we do next.'],
           ].map(([t, d], i) => (
-            <li key={t} className="card relative p-6">
+            <li key={t} className="relative pt-2">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-usk font-display font-bold text-white ring-4 ring-usk/15">{i + 1}</span>
               {i < 3 && <span className="absolute left-[4.2rem] right-[-1.1rem] top-[2.2rem] hidden border-t-2 border-dashed border-usk/30 lg:block" aria-hidden />}
               <h3 className="mt-4 font-display text-xl font-bold">{t}</h3>
