@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import Cta from '@/components/Cta';
@@ -16,11 +17,10 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd data={graph(pageSchema('CollectionPage', '/industries', 'Local SEO by industry', 'Local SEO for Newport professionals, clinics and trades.'), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }]))} />
-      <section className="wrap pt-12">
-        <h1 className="max-w-[24ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">Local SEO for Newport professionals, clinics and trades</h1>
-        <p className="mt-5 max-w-[62ch] text-lg text-ink/80">
+      <PageHeader title={<>Local SEO for Newport professionals, clinics and trades</>} intro={<>
           Every sector searches differently, and regulated professions have advertising rules too. These {INDUSTRIES.length} pages show what customers type and what works for each.
-        </p>
+        </>} />
+      <section className="wrap pt-12">
         {INDUSTRY_GROUPS.map((g) => (
           <div key={g} className="mt-12">
             <h2 className="font-display text-2xl font-bold">{g}</h2>
