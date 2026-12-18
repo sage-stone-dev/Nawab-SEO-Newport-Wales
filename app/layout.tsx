@@ -30,8 +30,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true, googleBot: { 'max-snippet': -1, 'max-image-preview': 'large' } },
   authors: [{ name: SITE.name }],
-  // Add your Search Console verification token after deploying:
-  // verification: { google: 'YOUR_TOKEN' },
+  verification: { google: 'wc41Yo9m2DVqkSJjdCYLshs5fLB-Ry5rQ_ljAnTjiH0' },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0B1B3A' };
