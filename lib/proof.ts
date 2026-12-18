@@ -30,3 +30,13 @@ export const PROOF = {
 
 export const ratingIsReal = () =>
   PROOF.rating.count > 0 && PROOF.rating.source.trim() !== '' && PROOF.rating.url.trim() !== '';
+
+// Real Search Console numbers from one of Nawab's own projects (his own live site).
+// Compared period: 17 Nov to 16 Dec 2026 vs 17 Aug to 16 Sep 2026. Update these when you have newer data.
+export const OWN_PROJECT = {
+  label: 'One of my own SEO projects',
+  source: 'Google Search Console',
+  now: { range: '17 Nov to 16 Dec 2026', clicks: '1.55K', impressions: '128K', position: '6.9', ctr: '1.2%' },
+  before: { range: '17 Aug to 16 Sep 2026', clicks: '527', impressions: '36K', position: '9.5', ctr: '1.5%' },
+  image: '/results/search-console-own-project.webp',
+};
