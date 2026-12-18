@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -88,12 +89,8 @@ export default async function AreaPage({ params }: P) {
           ]),
         )}
       />
-      <article className="wrap pt-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-ink/60">
-          <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/areas" className="hover:text-ink">Areas</Link> / {a.name}
-        </nav>
-        <h1 className="mt-4 max-w-[22ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">Local SEO for {a.name} businesses</h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/85">{a.intro}</p>
+      <PageHeader crumbs={[{ label: 'Areas', href: '/areas' }, { label: a.name }]} title={<>Local SEO for {a.name} businesses</>} intro={a.intro} />
+      <article className="wrap pt-12">
 
         {/* Story */}
         <div className="mt-8 max-w-[68ch] rounded-2xl bg-white p-6 shadow-[inset_4px_0_0_#E5383B]">
