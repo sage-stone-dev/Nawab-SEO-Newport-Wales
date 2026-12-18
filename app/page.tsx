@@ -10,6 +10,7 @@ import Icon, { SERVICE_ICON } from '@/components/Icons';
 import { ProfileMock, SearchConsoleMock, AiAnswerMock } from '@/components/Mockups';
 import SearchDemo from '@/components/SearchDemo';
 import ServiceRows from '@/components/ServiceRows';
+import ResultsProof from '@/components/ResultsProof';
 import Toolkit from '@/components/Toolkit';
 import EntityMap from '@/components/EntityMap';
 import Compare from '@/components/Compare';
@@ -39,7 +40,7 @@ export default function Home() {
       {/* Hero */}
       <section className="hero-grid relative overflow-hidden bg-night text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-usk/45 blur-[120px]" aria-hidden />
-        <div className="wrap relative grid items-center gap-10 pb-24 pt-10 md:grid-cols-[1.25fr_0.75fr] md:pb-28 md:pt-12">
+        <div className="wrap relative grid items-center gap-10 pb-28 pt-10 md:grid-cols-[1.25fr_0.75fr] md:pb-32 md:pt-10">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/80">
               <Icon name="pin" size={16} className="text-bridge" /> Remote SEO specialist for Newport, Wales
@@ -71,11 +72,11 @@ export default function Home() {
                 height={750}
                 priority
                 sizes="(min-width: 768px) 460px, 90vw"
-                className="aspect-[4/4.6] w-full object-cover object-[62%_50%]"
+                className="aspect-[4/5.3] w-full object-cover object-[64%_10%]"
               />
             </div>
-            <div className="absolute -left-4 bottom-6 sm:-left-14"><SearchDemo /></div>
-            <div className="absolute -right-2 -top-4 rounded-2xl bg-bridge px-4 py-3 text-ink shadow-xl sm:-right-5" aria-hidden>
+            <div className="absolute -bottom-10 -left-3 sm:-left-16"><SearchDemo /></div>
+            <div className="absolute -right-3 top-[46%] rounded-2xl bg-bridge px-3.5 py-2.5 text-ink shadow-xl sm:-right-6" aria-hidden>
               <p className="font-display text-3xl font-extrabold leading-none">{PROOF.yearsExperience}</p>
               <p className="text-xs font-semibold">years in local SEO</p>
             </div>
@@ -285,17 +286,7 @@ export default function Home() {
         </section>
       )}
 
-      {/* Results: honest */}
-      <section className="wrap mt-28">
-        <div className="rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_12px_32px_-18px_rgba(11,27,58,.25)] sm:p-10">
-          <h2 className="font-display text-3xl font-bold">Real results only</h2>
-          <p className="mt-3 max-w-[62ch] leading-relaxed text-ink/80">
-            I only show numbers that come from a real account, with the client&apos;s OK. No made-up graphs. The examples on this site are
-            marked &quot;example only&quot; so you are never guessing which is which.
-          </p>
-          <Link href="/case-studies" className="btn btn-primary mt-6">See how I report results</Link>
-        </div>
-      </section>
+      <ResultsProof />
 
       {/* About */}
       <section className="wrap mt-28 grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr]">
