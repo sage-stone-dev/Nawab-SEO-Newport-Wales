@@ -1,3 +1,4 @@
+import PageHeader from '@/components/PageHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -51,12 +52,8 @@ export default async function IndustryPage({ params }: P) {
           ]),
         )}
       />
-      <article className="wrap pt-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-ink/60">
-          <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/industries" className="hover:text-ink">Industries</Link> / {i.name}
-        </nav>
-        <h1 className="mt-4 max-w-[22ch] font-display text-4xl font-extrabold leading-tight sm:text-5xl">SEO for {i.name.toLowerCase()} in Newport</h1>
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/85">{i.intro}</p>
+      <PageHeader crumbs={[{ label: 'Industries', href: '/industries' }, { label: i.name }]} title={<>SEO for {i.name.toLowerCase()} in Newport</>} intro={i.intro} />
+      <article className="wrap pt-12">
 
         <div className="mt-12 grid gap-10 md:grid-cols-[1.3fr_1fr]">
           <div className="prose-lite text-[17px]">
