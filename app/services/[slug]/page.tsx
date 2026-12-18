@@ -1,11 +1,12 @@
 import PageHeader from '@/components/PageHeader';
+import Icon from '@/components/Icons';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Cta from '@/components/Cta';
 import FaqList from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
-import { SERVICES, AREAS, SITE } from '@/lib/site';
+import { SERVICES, AREAS, SITE, waLink } from '@/lib/site';
 import { SERVICE_SECTIONS } from '@/lib/service-content';
 import { SERVICE_SOURCES } from '@/lib/sources';
 import AuthorBox from '@/components/AuthorBox';
@@ -66,72 +67,85 @@ export default async function ServicePage({ params }: P) {
         )}
       />
       <PageHeader crumbs={[{ label: 'Services', href: '/services' }, { label: s.title }]} title={s.h1} intro={s.short} />
-      <article className="wrap pt-12">
-        <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/85">{s.intro}</p>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-[1.3fr_1fr]">
+      {/* Intro + what is included */}
+      <section className="bg-white py-14">
+        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <p className="text-xl leading-relaxed text-ink/85 sm:text-2xl sm:leading-snug">{s.intro}</p>
           <div>
-            <h2 className="font-display text-2xl font-bold">What is included</h2>
-            <ul className="mt-4 space-y-3">
+            <h2 className="font-display text-xl font-extrabold">What is included</h2>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {s.includes.map((i) => (
-                <li key={i} className="flex gap-3 leading-relaxed">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-pin" aria-hidden />
+                <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
+                  <Icon name="check" size={18} className="mt-1 shrink-0 text-mint" />
                   {i}
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
 
-            {sections.length > 2 && (
-              <nav aria-label="On this page" className="mt-10 rounded-2xl bg-white p-5">
-                <p className="font-display text-sm font-bold">On this page</p>
-                <ul className="mt-2 space-y-1.5 text-[15px]">
-                  {sections.map((sec) => (
-                    <li key={sec.h}><a href={`#${slugify(sec.h)}`} className="text-usk underline underline-offset-4">{sec.h}</a></li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-
-            {sections.map((sec) => (
-              <section key={sec.h} id={slugify(sec.h)} className="prose-lite mt-12 scroll-mt-24">
-                <h2 className="mb-3 font-display text-2xl font-bold">{sec.h}</h2>
+      <article className="wrap pt-14">
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            {sections.map((sec, idx) => (
+              <section key={sec.h} id={slugify(sec.h)} className="prose-lite scroll-mt-24 border-t border-ink/10 pb-10 pt-8 first:border-t-0 first:pt-0">
+                <h2 className="mb-3 font-display text-2xl font-extrabold sm:text-3xl">{sec.h}</h2>
                 {sec.p.map((t, i) => <p key={i}>{t}</p>)}
                 {sec.list && <ul>{sec.list.map((l) => <li key={l}>{l}</li>)}</ul>}
               </section>
             ))}
 
-            <h2 className="mt-12 font-display text-2xl font-bold">Questions about {s.title.toLowerCase()}</h2>
+            <h2 className="mt-6 font-display text-2xl font-extrabold sm:text-3xl">Questions about {s.title.toLowerCase()}</h2>
             <div className="mt-4"><FaqList faqs={s.faqs} /></div>
           </div>
 
-          <div className="space-y-6">
-          {Mock && <Mock />}
-          <aside className="h-fit rounded-2xl bg-white p-6">
-            <h2 className="font-display text-lg font-bold">Areas covered</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {AREAS.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/areas/${a.slug}`} className="inline-flex min-h-[40px] items-center rounded-full bg-paper px-4 text-sm font-medium hover:bg-mist">{a.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <h2 className="mt-8 font-display text-lg font-bold">Related services</h2>
-            <ul className="mt-3 space-y-2">
-              {others.slice(0, 5).map((o) => (
-                <li key={o.slug}><Link className="font-medium text-usk underline underline-offset-4" href={`/services/${o.slug}`}>{o.title}</Link></li>
-              ))}
-            </ul>
-          </aside>
-          {sources.length > 0 && (
-            <aside className="rounded-2xl bg-white p-6" aria-labelledby="src-h">
-              <h2 id="src-h" className="font-display text-lg font-bold">Sources</h2>
-              <ul className="mt-3 space-y-2 text-[15px]">
-                {sources.map((x) => (
-                  <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer" className="font-medium text-usk underline underline-offset-4">{x.title}</a></li>
+          <div className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+            <div className="hero-grid relative overflow-hidden rounded-3xl bg-night p-6 text-white">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-usk/50 blur-3xl" aria-hidden />
+              <p className="relative font-display text-xl font-extrabold leading-tight">Want this for your business?</p>
+              <p className="relative mt-2 text-[15px] text-white/75">Send your link. I will send back a short, free audit.</p>
+              <a href={waLink(`Hi Nawab, I read about ${s.title} and would like a free audit for my Newport business.`)} className="btn btn-cta relative mt-5 w-full">
+                <Icon name="whatsapp" size={20} /> WhatsApp me
+              </a>
+            </div>
+            {Mock && <Mock />}
+            {sections.length > 2 && (
+              <nav aria-label="On this page">
+                <p className="font-display text-sm font-bold">On this page</p>
+                <ul className="mt-3 space-y-2 border-l-2 border-ink/10 text-[15px]">
+                  {sections.map((sec) => (
+                    <li key={sec.h}><a href={`#${slugify(sec.h)}`} className="-ml-0.5 block border-l-2 border-transparent pl-4 text-ink/75 hover:border-usk hover:text-usk">{sec.h}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <div>
+              <p className="font-display text-sm font-bold">Related services</p>
+              <ul className="mt-3 space-y-2">
+                {others.slice(0, 5).map((o) => (
+                  <li key={o.slug}><Link className="font-medium text-usk underline underline-offset-4" href={`/services/${o.slug}`}>{o.title}</Link></li>
                 ))}
               </ul>
-            </aside>
-          )}
+            </div>
+            <div>
+              <p className="font-display text-sm font-bold">Newport areas I cover</p>
+              <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[15px]">
+                {AREAS.map((a) => (
+                  <li key={a.slug}><Link href={`/areas/${a.slug}`} className="text-ink/70 hover:text-usk hover:underline">{a.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+            {sources.length > 0 && (
+              <div aria-labelledby="src-h">
+                <p id="src-h" className="font-display text-sm font-bold">Sources</p>
+                <ul className="mt-3 space-y-2 text-[15px]">
+                  {sources.map((x) => (
+                    <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer" className="font-medium text-usk underline underline-offset-4">{x.title}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
         <AuthorBox />
