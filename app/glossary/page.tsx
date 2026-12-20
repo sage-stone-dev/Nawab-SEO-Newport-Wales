@@ -50,7 +50,7 @@ export default function Glossary() {
           ))}
         </dl>
       </section>
-      <Cta />
+      <Cta title="Still unsure about a term?" text="Ask me on WhatsApp. I explain it in plain words, with an example from your own business." />
     </>
   );
 }
