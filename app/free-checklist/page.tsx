@@ -36,7 +36,7 @@ export default function FreeChecklist() {
         </div>
         <AuditMock />
       </section>
-      <Cta />
+      <Cta title="Got your score? Now what?" text="Send me your result and your link. I will tell you which fix to do first, for free." />
     </>
   );
 }
