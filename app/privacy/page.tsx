@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <section className="wrap pt-12">
       <h1 className="font-display text-4xl font-extrabold">Privacy policy</h1>
-      <p className="mt-2 text-sm text-ink/60">Last updated {SITE.updated}</p>
+      <p className="mt-2 text-sm text-ink/70">Last updated {SITE.updated}</p>
       <div className="prose-lite mt-8 text-[17px]">
         <p>This site is run by Nawab Khan. This page explains what happens to your information when you use it.</p>
         <h2 className="mb-2 mt-8 font-display text-xl font-bold">What the contact form does</h2>
