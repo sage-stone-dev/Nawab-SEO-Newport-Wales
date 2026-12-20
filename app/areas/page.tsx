@@ -32,12 +32,12 @@ export default function AreasPage() {
         {ZONES.map((z) => (
           <div key={z} className="mt-12">
             <h2 className="font-display text-2xl font-bold">{z} Newport</h2>
-            <p className="mt-1 text-sm text-ink/60">{zoneText[z]}</p>
+            <p className="mt-1 text-sm text-ink/70">{zoneText[z]}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {areasByZone(z).map((a) => (
                 <Link key={a.slug} href={`/areas/${a.slug}`} className="card card-hover p-6">
                   <h3 className="font-display text-xl font-bold">{a.name}</h3>
-                  <p className="mt-1 text-sm text-ink/60">{a.postcodes}</p>
+                  <p className="mt-1 text-sm text-ink/70">{a.postcodes}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink/75">{a.intro}</p>
                 </Link>
               ))}
@@ -48,7 +48,7 @@ export default function AreasPage() {
           Not listed? I also work with businesses in nearby places such as Cwmbran, Pontypool, Cardiff, Chepstow and Caldicot.
         </p>
       </section>
-      <Cta />
+      <Cta title="Which part of Newport do you serve?" text="Tell me your streets and your customers. I will show you the searches people use there." />
     </>
   );
 }
