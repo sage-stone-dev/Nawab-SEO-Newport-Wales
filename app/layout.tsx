@@ -14,7 +14,7 @@ import { graph, personSchema, businessSchema } from '@/lib/schema';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Nawab Khan | SEO Specialist for Newport, Wales',
+    default: 'SEO Services in Newport, Wales | Nawab Khan',
     template: '%s | Nawab Khan',
   },
   description: SITE.description,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_GB',
     siteName: SITE.brand,
-    title: 'Nawab Khan | SEO Specialist for Newport, Wales',
+    title: 'SEO Services in Newport, Wales | Nawab Khan',
     description: SITE.description,
     url: SITE.url,
   },

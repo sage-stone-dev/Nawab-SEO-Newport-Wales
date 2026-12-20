@@ -21,9 +21,9 @@ import { SERVICES, AREAS, INDUSTRIES, INDUSTRY_GROUPS, ZONES, areasByZone, HOME_
 import { graph, faqSchema, pageSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: { absolute: 'SEO Newport | Local SEO Specialist for Google Maps & AI Search' },
+  title: { absolute: 'SEO Services in Newport, Wales | Nawab Khan' },
   description:
-    'Newport SEO specialist Nawab Khan. Get found on Google Maps, fix your Google Business Profile and show up in ChatGPT and Google AI. Free audit, no lock-in.',
+    'SEO services in Newport, Wales from specialist Nawab Khan. Get found on Google, fix your Google Business Profile and show up in ChatGPT and Google AI. Free audit, no lock-in.',
   alternates: { canonical: '/' },
 };
 
@@ -33,7 +33,7 @@ export default function Home() {
       <JsonLd
         data={graph(
           faqSchema(HOME_FAQS),
-          pageSchema('WebPage', '/', 'SEO Newport | Local SEO Specialist', 'Local SEO, Google Business Profile and AI search help for Newport businesses.'),
+          pageSchema('WebPage', '/', 'SEO Services in Newport, Wales | Nawab Khan', 'SEO services for Newport businesses from SEO specialist Nawab Khan: local SEO, Google Business Profile and AI search.'),
         )}
       />
 
@@ -46,12 +46,10 @@ export default function Home() {
               <Icon name="pin" size={16} className="text-bridge" /> Remote SEO specialist for Newport, Wales
             </p>
             <h1 className="mt-6 font-display text-[2.3rem] font-extrabold leading-[1.06] tracking-tight sm:text-[2.7rem] lg:text-[3rem]">
-              Newport SEO specialist for businesses that want more calls from Google Maps and AI search.
+              SEO services in Newport, Wales for businesses that want more calls from Google and AI search.
             </h1>
             <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-white/75">
-              Croeso! I am Nawab Khan. When someone in Newport (Casnewydd) searches for what you sell, I help make sure your name is the one
-              they see, and the one they call.
-            </p>
+              Croeso! I am Nawab Khan, an SEO specialist and consultant for Newport (Casnewydd). When someone searches for what you sell, I help make sure your name is the one they see, and the one they call.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={waLink('Hi Nawab, I would like a free local SEO audit for my Newport business.')} className="btn btn-cta">
                 <Icon name="whatsapp" size={20} /> Get a free audit on WhatsApp
