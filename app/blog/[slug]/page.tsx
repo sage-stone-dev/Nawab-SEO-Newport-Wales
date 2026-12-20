@@ -52,7 +52,7 @@ export default async function Post({ params }: P) {
           ]),
         )}
       />
-      <PageHeader crumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Guide' }]} title={p.title}><p className="mt-4 text-sm text-white/60">Written by {SITE.name} · {Math.max(2, Math.round(p.sections.reduce((n, x) => n + x.p.join(' ').split(' ').length + (x.list ? x.list.join(' ').split(' ').length : 0), 0) / 200))} min read · Updated {p.date}</p></PageHeader>
+      <PageHeader crumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Guide' }]} title={p.title}><p className="mt-4 text-sm text-white/70">Written by {SITE.name} · {Math.max(2, Math.round(p.sections.reduce((n, x) => n + x.p.join(' ').split(' ').length + (x.list ? x.list.join(' ').split(' ').length : 0), 0) / 200))} min read · Updated {p.date}</p></PageHeader>
       <article className="wrap pt-12">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div>
@@ -98,7 +98,7 @@ export default async function Post({ params }: P) {
         <section className="mt-12 max-w-3xl" aria-label="Read next">
           <h2 className="font-display text-xl font-bold">Read next</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {POSTS.filter((x) => x.slug !== p.slug).slice(0, 2).map((x) => (
+            {(() => { const i = POSTS.findIndex((x) => x.slug === p.slug); return [POSTS[(i + 1) % POSTS.length], POSTS[(i + 7) % POSTS.length]]; })().map((x) => (
               <Link key={x.slug} href={`/blog/${x.slug}`} className="card card-hover p-5">
                 <p className="font-display font-bold leading-snug">{x.title}</p>
                 <p className="mt-2 text-sm text-ink/70">{x.description}</p>
@@ -107,7 +107,7 @@ export default async function Post({ params }: P) {
           </div>
         </section>
       </article>
-      <Cta />
+      <Cta title="Want me to check this on your business?" text="Send your link. I will look at your profile and site and reply in plain English, for free." />
     </>
   );
 }
