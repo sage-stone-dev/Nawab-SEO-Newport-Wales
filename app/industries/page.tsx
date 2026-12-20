@@ -36,7 +36,7 @@ export default function IndustriesPage() {
         ))}
         <p className="mt-12 max-w-[62ch] text-ink/75">Do not see your sector? The same method works for any business that serves customers in a local area. Ask for a free audit.</p>
       </section>
-      <Cta />
+      <Cta title="Do not see your trade here?" text="The method works for any business that serves a local area. Tell me what you do and I will tell you honestly if I can help." />
     </>
   );
 }
