@@ -24,7 +24,7 @@ export default function ServicesPage() {
       <section className="wrap pt-12">
         <ServiceRows />
       </section>
-      <Cta />
+      <Cta title="Not sure which service you need?" text="That is normal. Send your website or profile link and I will tell you which one to start with, and which can wait." />
     </>
   );
 }
