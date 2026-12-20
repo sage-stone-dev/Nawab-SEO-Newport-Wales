@@ -1,3 +1,4 @@
+import { extendSections, BLOG_NEW } from './deep';
 // ─────────────────────────────────────────────────────────────
 // Single source of truth for the whole site.
 // Edit this file to change contact details, services and FAQs.
@@ -407,7 +408,7 @@ const SRC_GUIDE = { title: 'Google: Guidelines for representing your business on
 const SRC_REVIEWS = { title: 'Google: Prohibited and restricted content (reviews)', url: 'https://support.google.com/contributionpolicy/answer/7400114' };
 const SRC_AI = { title: 'Google Search Central: Optimizing your website for generative AI features', url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide' };
 
-export const POSTS: Post[] = [
+const BASE_POSTS: Post[] = [
   {
     slug: 'how-to-rank-in-google-map-pack-newport',
     title: 'How to get into the Google Map Pack in Newport',
@@ -798,4 +799,9 @@ export const KEYWORD_CLUSTERS = [
   { term: 'local SEO Newport', page: '/services/local-seo-newport' },
   { term: 'Google Business Profile Newport', page: '/services/google-business-profile-optimisation' },
   { term: 'AEO and GEO services', page: '/services/aeo-geo-ai-search-optimisation' },
+];
+
+export const POSTS: Post[] = [
+  ...BASE_POSTS.map((p) => ({ ...p, sections: extendSections(p.slug, p.sections) })),
+  ...BLOG_NEW,
 ];
