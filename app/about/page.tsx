@@ -8,9 +8,9 @@ import { SITE, TOOLS, waLink } from '@/lib/site';
 import { graph, breadcrumbSchema, pageSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: { absolute: 'About Nawab Khan | Local SEO Specialist for Newport' },
+  title: { absolute: 'About Nawab Khan | SEO Specialist for Newport, Wales' },
   description:
-    'Meet Nawab Khan: 3 years of hands-on local SEO, Google Business Profile, AEO, GEO and Google Ads work. Based in Pakistan, helping Newport, Wales businesses get found.',
+    'Nawab Khan SEO: meet the Newport, Wales SEO specialist behind the work. 3 years of hands-on local SEO, Google Business Profile, AEO, GEO and Google Ads work. Based in Pakistan, helping Newport, Wales businesses get found.',
   alternates: { canonical: '/about' },
 };
 
