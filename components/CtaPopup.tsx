@@ -87,14 +87,14 @@ export default function CtaPopup() {
         </div>
         <div className="space-y-3 px-6 py-6">
           <div className="flex items-center gap-3">
-            <a href={waLink('Hi Nawab, I saw your site and I would like a free audit for my Newport business.')} onClick={close} aria-label="Chat with Nawab on WhatsApp" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#128C4A] text-white shadow-[0_10px_24px_-8px_rgba(18,140,74,.8)] transition hover:scale-105 hover:bg-[#0f7a40]">
+            <a href={waLink('Hi Nawab, I saw your site and I would like a free audit for my Newport business.')} onClick={close} aria-label="Chat with Nawab on WhatsApp" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0F7A40] text-white shadow-[0_10px_24px_-8px_rgba(18,140,74,.8)] transition hover:scale-105 hover:bg-[#0B6A37]">
               <Icon name="whatsapp" size={30} />
             </a>
             <Link href="/free-checklist" onClick={close} className="btn btn-ghost flex-1">
               Take the 2-minute checklist
             </Link>
           </div>
-          <button onClick={close} className="mx-auto block min-h-[44px] px-4 text-sm text-ink/55 underline underline-offset-4 hover:text-ink">
+          <button onClick={close} className="mx-auto block min-h-[44px] px-4 text-sm text-ink/70 underline underline-offset-4 hover:text-ink">
             No thanks
           </button>
         </div>

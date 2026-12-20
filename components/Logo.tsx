@@ -15,7 +15,7 @@ export function LogoMark({ size = 40, className = '' }: { size?: number; classNa
 
 export default function Logo({ tone = 'dark', size = 40 }: { tone?: 'dark' | 'light'; size?: number }) {
   const main = tone === 'dark' ? 'text-ink' : 'text-white';
-  const sub = tone === 'dark' ? 'text-ink/60' : 'text-white/65';
+  const sub = tone === 'dark' ? 'text-ink/70' : 'text-white/65';
   return (
     <span className="inline-flex items-center gap-3">
       <LogoMark size={size} />

@@ -91,13 +91,13 @@ export default function MapHero() {
             <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${r.you ? 'bg-pin text-white' : 'bg-ink text-paper'}`}>{i + 1}</span>
             <div className="min-w-0 flex-1">
               <p className={`truncate font-semibold ${r.you ? '' : 'text-ink/70'}`}>{r.n}</p>
-              <p className="text-xs text-ink/60"><span className="font-semibold text-ink">{r.r}</span> <span className="text-bridge" aria-hidden>★★★★★</span> ({r.c}) · {r.tag}</p>
+              <p className="text-xs text-ink/70"><span className="font-semibold text-ink">{r.r}</span> <span className="text-bridge" aria-hidden>★★★★★</span> ({r.c}) · {r.tag}</p>
             </div>
-            {r.you && <span className="rounded-md bg-pin/10 px-2 py-1 text-xs font-semibold text-pin">Where you want to be</span>}
+            {r.you && <span className="rounded-md bg-pin/10 px-2 py-1 text-xs font-semibold text-[#B3262A]">Where you want to be</span>}
           </li>
         ))}
       </ul>
-      <figcaption className="border-t border-ink/10 bg-paper px-4 py-2 text-xs text-ink/55">Illustration, not to scale. Names and ratings are examples, not real businesses.</figcaption>
+      <figcaption className="border-t border-ink/10 bg-paper px-4 py-2 text-xs text-ink/70">Illustration, not to scale. Names and ratings are examples, not real businesses.</figcaption>
     </figure>
   );
 }

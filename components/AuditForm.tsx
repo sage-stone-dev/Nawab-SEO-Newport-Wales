@@ -45,7 +45,7 @@ Area: ${v.area || '-'}`;
           Send by email
         </a>
       </div>
-      <p className="text-xs text-ink/60">Opens WhatsApp or your email app with your details filled in. Nothing is stored on this site.</p>
+      <p className="text-xs text-ink/70">Opens WhatsApp or your email app with your details filled in. Nothing is stored on this site.</p>
     </form>
   );
 }

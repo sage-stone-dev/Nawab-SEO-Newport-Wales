@@ -50,7 +50,7 @@ export function AreaPanels() {
         return (
           <div key={z}>
             <span className={`block h-1.5 w-16 rounded-full ${ZONE[z].bar}`} aria-hidden />
-            <h3 className="mt-4 flex items-baseline justify-between font-display text-2xl font-extrabold">{z} Newport<span className="text-sm font-medium text-ink/50">{items.length} areas</span></h3>
+            <h3 className="mt-4 flex items-baseline justify-between font-display text-2xl font-extrabold">{z} Newport<span className="text-sm font-medium text-ink/70">{items.length} areas</span></h3>
             <p className="mt-1 text-ink/65">{ZONE[z].blurb}</p>
             <ul className="mt-5 sm:columns-2 sm:gap-10">
               {items.map((a) => (

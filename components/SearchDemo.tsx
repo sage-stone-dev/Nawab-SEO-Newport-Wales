@@ -55,7 +55,7 @@ export default function SearchDemo() {
           </div>
         ))}
       </div>
-      <p className="text-[11px] font-medium text-ink/45">Example only. Not a real search result.</p>
+      <p className="text-[11px] font-medium text-ink/70">Example only. Not a real search result.</p>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export default function PageHeader({ crumbs, title, intro, children }: { crumbs?
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-usk/40 blur-[110px]" aria-hidden />
       <div className="wrap relative pb-14 pt-10 sm:pb-16 sm:pt-14">
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="text-sm text-white/60">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/70">
             <Link href="/" className="hover:text-white">Home</Link>
             {crumbs.map((c) => (
               <span key={c.label}> / {c.href ? <Link href={c.href} className="hover:text-white">{c.label}</Link> : <span className="text-white/90">{c.label}</span>}</span>

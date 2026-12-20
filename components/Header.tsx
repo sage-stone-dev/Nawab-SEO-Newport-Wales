@@ -1,21 +1,24 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Logo from '@/components/Logo';
 import Icon from '@/components/Icons';
 import { NAV, waLink } from '@/lib/site';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const here = (h: string) => path === h || path.startsWith(h + '/');
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-night/90 text-white backdrop-blur-md">
       <div className="wrap flex h-[68px] items-center justify-between">
-        <Link href="/" aria-label="Nawab Khan, home" onClick={() => setOpen(false)} className="rounded-lg">
+        <Link href="/" onClick={() => setOpen(false)} className="rounded-lg">
           <Logo tone="light" size={38} />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="text-[15px] font-medium text-white/75 transition-colors hover:text-white">
+            <Link key={n.href} href={n.href} aria-current={here(n.href) ? 'page' : undefined} className={`border-b-2 py-1 text-[15px] font-medium transition-colors hover:text-white ${here(n.href) ? 'border-bridge text-white' : 'border-transparent text-white/75'}`}>
               {n.label}
             </Link>
           ))}

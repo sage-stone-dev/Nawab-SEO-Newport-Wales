@@ -6,11 +6,11 @@ function Frame({ title, children, caption }: { title: string; children: React.Re
     <figure className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_18px_40px_-26px_rgba(16,36,43,.45)]">
       <div className="flex items-center gap-2 border-b border-ink/10 bg-paper px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-pin/70" /><span className="h-2.5 w-2.5 rounded-full bg-bridge/80" /><span className="h-2.5 w-2.5 rounded-full bg-usk/60" />
-        <span className="ml-2 truncate text-xs font-semibold text-ink/60">{title}</span>
-        <span className="ml-auto shrink-0 rounded-full bg-mist px-2 py-0.5 text-[10px] font-medium text-ink/55">Example only</span>
+        <span className="ml-2 truncate text-xs font-semibold text-ink/70">{title}</span>
+        <span className="ml-auto shrink-0 rounded-full bg-mist px-2 py-0.5 text-[10px] font-medium text-ink/70">Example only</span>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
-      <figcaption className="border-t border-ink/10 px-4 py-2.5 text-xs text-ink/60">{caption ?? 'Illustration with sample numbers. Not a real client result.'}</figcaption>
+      <figcaption className="border-t border-ink/10 px-4 py-2.5 text-xs text-ink/70">{caption ?? 'Illustration with sample numbers. Not a real client result.'}</figcaption>
     </figure>
   );
 }
@@ -23,7 +23,7 @@ export function SearchConsoleMock() {
     <Frame title="Search performance report (sample)">
       <div className="grid grid-cols-3 gap-2 text-center">
         {[['Clicks', '31'], ['Calls', '12'], ['Avg. position', '4.1']].map(([k, v]) => (
-          <div key={k} className="rounded-lg bg-paper p-2"><p className="text-[11px] text-ink/60">{k}</p><p className="font-display text-xl font-bold">{v}</p></div>
+          <div key={k} className="rounded-lg bg-paper p-2"><p className="text-[11px] text-ink/70">{k}</p><p className="font-display text-xl font-bold">{v}</p></div>
         ))}
       </div>
       <svg viewBox="0 0 300 110" className="mt-3 w-full" role="img" aria-label="Sample line chart: clicks and impressions rising over 16 weeks">
@@ -44,7 +44,7 @@ export function ProfileMock() {
         <div>
           <p className="font-display text-lg font-bold leading-tight">Example Plumbing Newport</p>
           <p className="text-sm text-ink/70">Plumber · Serves Newport and nearby</p>
-          <p className="text-sm"><b>4.8</b> <span className="text-bridge">★★★★★</span> <span className="text-ink/60">(sample)</span></p>
+          <p className="text-sm"><b>4.8</b> <span className="text-bridge">★★★★★</span> <span className="text-ink/70">(sample)</span></p>
         </div>
       </div>
       <div className="mt-3 grid grid-cols-4 gap-2 text-center text-[11px] font-semibold">
@@ -71,7 +71,7 @@ export function AiAnswerMock() {
           <li><b>Example Plumbing Newport</b>: boilers and leaks, open 7 days.</li>
           <li><b>Sample Heating Ltd</b>: central heating and gas safety.</li>
         </ol>
-        <p className="mt-2 text-xs text-ink/60">Sources: business websites and Google listings.</p>
+        <p className="mt-2 text-xs text-ink/70">Sources: business websites and Google listings.</p>
       </div>
     </Frame>
   );
@@ -103,7 +103,7 @@ export function KeywordMock() {
   return (
     <Frame title="Keyword research sheet (sample)">
       <table className="w-full text-left text-sm">
-        <thead><tr className="text-xs text-ink/60"><th className="pb-2 font-semibold">Search</th><th className="pb-2 font-semibold">Why they search</th><th className="pb-2 font-semibold">Chance</th></tr></thead>
+        <thead><tr className="text-xs text-ink/70"><th className="pb-2 font-semibold">Search</th><th className="pb-2 font-semibold">Why they search</th><th className="pb-2 font-semibold">Chance</th></tr></thead>
         <tbody className="divide-y divide-ink/10">
           {rows.map(([a, b, c]) => <tr key={a}><td className="py-2 pr-2 font-medium">{a}</td><td className="py-2 pr-2 text-ink/70">{b}</td><td className="py-2">{c}</td></tr>)}
         </tbody>

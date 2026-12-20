@@ -16,7 +16,7 @@ export default function Footer() {
       </div>
       <div className="wrap mt-14 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Link href="/" aria-label="Nawab Khan, home"><Logo tone="light" size={40} /></Link>
+          <Link href="/"><Logo tone="light" size={40} /></Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-paper/70">
             Local SEO, AEO and GEO for businesses in Newport, Wales. Working remotely from Pakistan, reporting on calls and enquiries.
           </p>

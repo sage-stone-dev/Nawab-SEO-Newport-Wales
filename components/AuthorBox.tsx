@@ -12,7 +12,7 @@ export default function AuthorBox({ note }: { note?: string }) {
         <p className="text-ink/75">
           Local SEO specialist with 3 years of hands-on work in Google Business Profile, AEO, GEO and Google Ads. {note}
         </p>
-        <p className="mt-1 text-sm text-ink/55">Last checked {SITE.updated}. Rules and Google features change, so I update pages when they do.</p>
+        <p className="mt-1 text-sm text-ink/70">Last checked {SITE.updated}. Google and the rules around it change, so I review these pages from time to time.</p>
       </div>
     </aside>
   );
