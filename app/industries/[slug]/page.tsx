@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Cta from '@/components/Cta';
 import AuthorBox from '@/components/AuthorBox';
+import { INDUSTRY_DEEP } from '@/lib/deep';
 import { SRC } from '@/lib/sources';
 import FaqList from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
@@ -30,7 +31,8 @@ export default async function IndustryPage({ params }: P) {
   const { slug } = await params;
   const i = INDUSTRIES.find((x) => x.slug === slug);
   if (!i) notFound();
-  const faqs = [i.faq];
+  const deep = INDUSTRY_DEEP[i.slug];
+  const faqs = [i.faq, ...(deep?.faqs ?? [])];
 
   return (
     <>
@@ -72,7 +74,26 @@ export default async function IndustryPage({ params }: P) {
               </div>
             )}
 
-            <h2 className="mb-3 mt-8 font-display text-2xl font-bold">Questions</h2>
+            {deep?.sections.map((sec) => (
+              <section key={sec.h} className="mt-10 border-t border-ink/10 pt-8">
+                <h2 className="mb-3 font-display text-2xl font-extrabold">{sec.h}</h2>
+                {sec.p.map((t, k) => <p key={k}>{t}</p>)}
+                {sec.list && <ul>{sec.list.map((l) => <li key={l}>{l}</li>)}</ul>}
+              </section>
+            ))}
+
+            {deep?.checklist && (
+              <div className="mt-10 rounded-3xl bg-white p-6 shadow-[0_12px_32px_-18px_rgba(11,27,58,.25)]">
+                <h2 className="mb-3 font-display text-xl font-extrabold">A starter checklist for {i.name.toLowerCase()}</h2>
+                <ul className="!mb-0 space-y-2 !pl-0">
+                  {deep.checklist.map((c) => (
+                    <li key={c} className="flex list-none gap-3 text-[16px]"><span className="mt-1.5 h-4 w-4 shrink-0 rounded border-2 border-usk" aria-hidden />{c}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <h2 className="mb-3 mt-10 font-display text-2xl font-bold">Questions</h2>
             <FaqList faqs={faqs} />
           </div>
 
@@ -110,7 +131,7 @@ export default async function IndustryPage({ params }: P) {
           </aside>
         </div>
         <AuthorBox note="I write these pages so you know what works in your line of work." />
-        <p className="mt-4 text-sm text-ink/60">Sources: <a href={SRC.rank.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{SRC.rank.title}</a></p>
+        <p className="mt-4 text-sm text-ink/70">Sources: <a href={SRC.rank.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{SRC.rank.title}</a></p>
       </article>
       <Cta title={`Get more calls for your Newport ${i.singular} business`} />
     </>
