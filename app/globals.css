@@ -33,7 +33,7 @@ body {
   .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-usk/40 hover:shadow-[0_18px_40px_-18px_rgba(35,67,214,.45)]; }
   .chip { @apply inline-flex min-h-[40px] items-center rounded-full border border-ink/10 bg-white px-4 text-sm font-medium transition-colors hover:border-usk hover:bg-usk hover:text-white; }
   .hero-grid { background-image: linear-gradient(rgba(143,176,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(143,176,255,.08) 1px, transparent 1px); background-size: 44px 44px; }
-  .btn-wa { @apply bg-[#128C4A] text-white hover:bg-[#0E7039]; }
+  .btn-wa { @apply bg-[#0F7A40] text-white hover:bg-[#0E7039]; }
   .btn-ghost { @apply border-2 border-ink/20 text-ink hover:border-ink; }
   .prose-lite p { @apply mb-4 max-w-[68ch] leading-relaxed text-ink/85; }
   .prose-lite ul { @apply mb-4 max-w-[68ch] list-disc space-y-2 pl-5 text-ink/85; }

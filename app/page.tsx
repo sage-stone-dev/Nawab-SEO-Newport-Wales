@@ -58,7 +58,7 @@ export default function Home() {
               </a>
               <Link href="/free-checklist" className="btn btn-outline-light">Try the 2-minute checklist</Link>
             </div>
-            <p className="mt-4 text-sm text-white/55">Free. No sign-up. No long contract.</p>
+            <p className="mt-4 text-sm text-white/70">Free. No sign-up. No long contract.</p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[360px] md:ml-auto md:mr-4">
