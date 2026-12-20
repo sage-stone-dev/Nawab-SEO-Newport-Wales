@@ -7,6 +7,7 @@ import Cta from '@/components/Cta';
 import FaqList from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { SERVICES, AREAS, SITE, waLink } from '@/lib/site';
+import { SERVICE_DEEP } from '@/lib/deep';
 import { SERVICE_SECTIONS } from '@/lib/service-content';
 import { SERVICE_SOURCES } from '@/lib/sources';
 import AuthorBox from '@/components/AuthorBox';
@@ -37,7 +38,9 @@ export default async function ServicePage({ params }: P) {
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) notFound();
   const others = SERVICES.filter((x) => x.slug !== s.slug);
-  const sections = SERVICE_SECTIONS[s.slug] ?? [];
+  const deep = SERVICE_DEEP[s.slug];
+  const sections = [...(SERVICE_SECTIONS[s.slug] ?? []), ...(deep?.sections ?? [])];
+  const allFaqs = [...s.faqs, ...(deep?.faqs ?? [])];
   const sources = SERVICE_SOURCES[s.slug] ?? [];
   const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   const Mock = (
@@ -57,7 +60,7 @@ export default async function ServicePage({ params }: P) {
             areaServed: { '@type': 'City', name: 'Newport' },
             url: abs(`/services/${s.slug}`),
           },
-          faqSchema(s.faqs),
+          faqSchema(allFaqs),
           pageSchema('WebPage', `/services/${s.slug}`, s.h1, s.metaDescription),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -96,8 +99,22 @@ export default async function ServicePage({ params }: P) {
               </section>
             ))}
 
-            <h2 className="mt-6 font-display text-2xl font-extrabold sm:text-3xl">Questions about {s.title.toLowerCase()}</h2>
-            <div className="mt-4"><FaqList faqs={s.faqs} /></div>
+            {deep?.steps && deep.steps.length > 0 && (
+              <section className="mt-2 border-t border-ink/10 pt-8" aria-labelledby="steps-h">
+                <h2 id="steps-h" className="font-display text-2xl font-extrabold sm:text-3xl">How {s.title.toLowerCase()} works, step by step</h2>
+                <ol className="mt-6 space-y-5">
+                  {deep.steps.map((st, n) => (
+                    <li key={st.t} className="flex gap-4">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-usk font-display font-bold text-white">{n + 1}</span>
+                      <div><p className="font-display text-lg font-bold">{st.t}</p><p className="mt-1 leading-relaxed text-ink/75">{st.d}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            <h2 className="mt-12 font-display text-2xl font-extrabold sm:text-3xl">Questions about {s.title.toLowerCase()}</h2>
+            <div className="mt-4"><FaqList faqs={allFaqs} /></div>
           </div>
 
           <div className="space-y-8 lg:sticky lg:top-24 lg:self-start">
@@ -150,7 +167,7 @@ export default async function ServicePage({ params }: P) {
         </div>
         <AuthorBox />
       </article>
-      <Cta />
+      <Cta title={`Want ${s.title.toLowerCase()} for your Newport business?`} text="Tell me what you sell and where. I will reply with what I would do first, and what I would leave alone." />
     </>
   );
 }
