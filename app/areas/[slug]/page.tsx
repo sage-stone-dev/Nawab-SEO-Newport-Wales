@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import Cta from '@/components/Cta';
 import AuthorBox from '@/components/AuthorBox';
 import JsonLd from '@/components/JsonLd';
+import { AREA_DEEP } from '@/lib/deep';
 import { AREAS, SERVICES, SITE, INDUSTRIES } from '@/lib/site';
 import FaqList from '@/components/Faq';
 import { graph, breadcrumbSchema, faqSchema, abs } from '@/lib/schema';
@@ -55,18 +56,16 @@ export default async function AreaPage({ params }: P) {
   ].slice(0, 6);
   const industries = relatedIndustries(a.trades);
 
+  const deep = AREA_DEEP[a.slug];
   const faqs = [
     {
       q: `What would help a ${a.name} business show up first?`,
-      a: `${a.tips[0]} ${a.angle} Google says local results depend mainly on relevance, distance and prominence, so a full profile and honest reviews help too.`,
+      a: `${a.tips[0]} ${a.angle}`,
     },
-    {
-      q: `Which ${a.name} businesses do you help?`,
-      a: `I help ${a.trades}. Customers in ${a.name} often search for things like "${a.searches[0]}". I also use places people know nearby, such as ${a.landmarks}. Send your website or profile link and I will do a free audit.`,
-    },
+    ...(deep?.faqs ?? []),
     {
       q: `Can I pay to rank higher in ${a.name}?`,
-      a: `No. Google says there is no way to pay for a better local ranking. You can run Google Ads as a separate thing, but the map results come from your profile, your reviews and your website. Here is one easy step to try in ${a.name}: ${a.tips[1]}`,
+      a: `No. Google says there is no way to pay for a better local ranking. Ads are a separate thing, and map results come from your profile, reviews and website. One easy step to try in ${a.name}: ${a.tips[1]}`,
     },
   ];
 
@@ -94,7 +93,7 @@ export default async function AreaPage({ params }: P) {
       {/* Story band */}
       <section className="bg-bridge/20 py-12">
         <div className="wrap grid gap-6 md:grid-cols-[auto_1fr] md:items-start md:gap-10">
-          <p className="font-display text-sm font-bold text-[#8A5A00] md:w-44">Picture this<span className="block font-medium text-ink/60">An example, not a real client</span></p>
+          <p className="font-display text-sm font-bold text-[#8A5A00] md:w-44">Picture this<span className="block font-medium text-ink/70">An example, not a real client</span></p>
           <p className="max-w-[60ch] font-display text-xl font-semibold leading-snug sm:text-2xl">{a.story}</p>
         </div>
       </section>
@@ -104,10 +103,7 @@ export default async function AreaPage({ params }: P) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="font-display text-2xl font-extrabold sm:text-3xl">What do people in {a.name} type into Google?</h2>
-            <p className="mt-3 max-w-[52ch] leading-relaxed text-ink/80">
-              People rarely search for a company name. They type what they need and where they are. In {a.name} ({a.postcodes}), that can look like this.
-              If your profile and website do not match words like these, the customer finds someone else.
-            </p>
+            <p className="mt-3 max-w-[52ch] leading-relaxed text-ink/80">In {a.name} ({a.postcodes}), searches can look like these.</p>
           </div>
           <ul className="divide-y divide-ink/10 border-y border-ink/10">
             {a.searches.map((q) => (
@@ -127,6 +123,14 @@ export default async function AreaPage({ params }: P) {
           ))}
         </ul>
 
+        {deep?.sections.map((sec) => (
+          <section key={sec.h} className="prose-lite mt-12 text-[17px]">
+            <h2 className="mb-3 font-display text-2xl font-extrabold sm:text-3xl">{sec.h}</h2>
+            {sec.p.map((t, k) => <p key={k}>{t}</p>)}
+            {sec.list && <ul>{sec.list.map((l) => <li key={l}>{l}</li>)}</ul>}
+          </section>
+        ))}
+
         {/* Angle + who */}
         <div className="prose-lite mt-12 text-[17px]">
           <h2 className="mb-3 font-display text-2xl font-bold">What makes {a.name} different?</h2>
@@ -136,18 +140,10 @@ export default async function AreaPage({ params }: P) {
             In this part of Newport, I mostly help {a.trades}. People often know a place by what is nearby, so your pages and profile can
             mention places such as {a.landmarks}.
           </p>
-          <h2 className="mb-3 mt-8 font-display text-2xl font-bold">How I would help you</h2>
+          <h2 className="mb-3 mt-8 font-display text-2xl font-bold">How I would help you in {a.name}</h2>
           <ul>
-            <li>Check your Google Business Profile, from your category to your photos</li>
-            <li>Write a page for your main service, in plain words and with local detail</li>
-            <li>Show you a simple, honest way to get more reviews</li>
-            <li>Make your name, address and phone match on the sites that matter</li>
-            <li>Send you a monthly report that starts with calls and enquiries</li>
+            {(deep?.help ?? []).map((h) => <li key={h}>{h}</li>)}
           </ul>
-          <p className="rounded-xl bg-mist p-4 text-[15px]">
-            A quick honest note: this page is an example of how local search works in {a.name}. Every business is different, and nobody can promise a
-            top spot on Google. Your results depend on your business, your competition and the work you put in.
-          </p>
         </div>
 
         <h2 className="mt-12 font-display text-2xl font-bold">Questions from {a.name} businesses</h2>
