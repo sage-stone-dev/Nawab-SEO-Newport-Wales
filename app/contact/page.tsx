@@ -6,7 +6,7 @@ import { graph, pageSchema, breadcrumbSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'Contact | Free Local SEO Audit for Newport Businesses',
-  description: 'Ask for a free local SEO audit for your Newport business. WhatsApp +92 330 6418738 or email Nawab Khan. A real reply, usually within a working day.',
+  description: 'Ask for a free local SEO audit for your Newport business. WhatsApp +92 330 6418738 or email Nawab Khan. A real reply from a real person.',
   alternates: { canonical: '/contact' },
 };
 
@@ -50,6 +50,37 @@ export default function Contact() {
           </p>
         </div>
         <AuditForm />
+      </section>
+      <section className="wrap mt-16 grid gap-12 md:grid-cols-2" aria-labelledby="next-h">
+        <div>
+          <h2 id="next-h" className="font-display text-2xl font-extrabold">What happens after you write</h2>
+          <ol className="mt-5 space-y-4">
+            {[
+              ['I read your message', 'I look at your link and what you sell. If something is missing, I ask one or two short questions.'],
+              ['I check how you show up', 'I search the way your customers do, then look at your profile, site and listings.'],
+              ['You get a short list', 'It says what to fix first, in plain English. You can use it yourself or ask me to do it.'],
+            ].map(([t, d], n) => (
+              <li key={t} className="flex gap-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-usk font-display font-bold text-white">{n + 1}</span>
+                <div><p className="font-display text-lg font-bold">{t}</p><p className="mt-1 leading-relaxed text-ink/75">{d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h2 className="font-display text-2xl font-extrabold">Helpful to send me</h2>
+          <ul className="prose-lite mt-5">
+            <li>Your website link, or your Google Business Profile link if you have one</li>
+            <li>The area you serve and the one or two things you most want to be found for</li>
+            <li>Your best-selling job or service</li>
+            <li>Names of one or two competitors you keep seeing</li>
+          </ul>
+          <h2 className="mt-8 font-display text-2xl font-extrabold">Time zones</h2>
+          <p className="mt-3 max-w-[48ch] leading-relaxed text-ink/75">
+            Pakistan is five hours ahead of the UK in winter and four hours ahead in summer. Messages are easiest. For a call, suggest a time that suits you and I will
+            fit around it.
+          </p>
+        </div>
       </section>
       <section className="wrap mt-16" aria-labelledby="where-h">
         <h2 id="where-h" className="font-display text-2xl font-extrabold">The area I work in</h2>
