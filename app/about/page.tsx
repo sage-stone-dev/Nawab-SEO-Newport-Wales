@@ -106,13 +106,58 @@ export default function About() {
           <li>If something will not help you, I will say so, even if it means I do not get the work.</li>
         </ul>
 
+        <div className="mt-14 grid gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold">What the first two weeks look like</h2>
+            <ol className="mt-5 space-y-4">
+              {[
+                ['Day 1 to 2: listen', 'You tell me what you sell, who your best customers are and what a good month means to you. I note your numbers, even rough ones.'],
+                ['Day 3 to 5: look', 'I check your profile, your website and your listings. I search the way your customers do and write down who shows up and why.'],
+                ['Week 2: tell you straight', 'You get a short plan in plain English: what to fix first, what can wait, and what I would not spend money on.'],
+              ].map(([t, d], n) => (
+                <li key={t} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-usk font-display font-bold text-white">{n + 1}</span>
+                  <div><p className="font-display text-lg font-bold">{t}</p><p className="mt-1 leading-relaxed text-ink/75">{d}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-extrabold">Things I will not do</h2>
+            <ul className="mt-5 space-y-3">
+              {[
+                'Promise you the number one spot. Nobody can, and Google says rankings cannot be bought.',
+                'Buy or write fake reviews, or ask you to. It breaks Google rules and UK law.',
+                'Hide behind jargon. If I use a technical word, I explain it.',
+                'Lock you into a long contract or keep your accounts hostage.',
+                'Pretend to be in Newport. I work online, and I say so.',
+              ].map((t) => (
+                <li key={t} className="flex gap-3 leading-relaxed"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-pin" aria-hidden />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <h2 className="mt-14 font-display text-2xl font-extrabold">Why I focus on Newport</h2>
+        <div className="prose-lite mt-3 max-w-[68ch] text-lg">
+          <p>
+            Local search rewards people who know the place. A search for &quot;dentist near the station&quot; and a search for &quot;dentist Caerleon&quot; are different
+            jobs. So I keep a list of Newport areas, the words people use for them, and the kinds of business each area has. That is why this site has a page
+            for each part of the city.
+          </p>
+          <p>
+            I am still growing, and I would rather tell you that than pretend otherwise. I have three years of hands-on work behind me. What I offer is care, clear
+            explanations and a habit of checking the facts before I write them down.
+          </p>
+        </div>
+
         <p className="mt-8 max-w-[62ch] text-lg">
           Fancy a chat? Message me on WhatsApp {SITE.whatsappDisplay} or email{' '}
           <a className="font-semibold text-usk underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a>. Or try the{' '}
           <Link href="/free-checklist" className="font-semibold text-usk underline underline-offset-4">free checklist</Link> first.
         </p>
       </section>
-      <Cta />
+      <Cta title="Let us have a first chat" text="No pressure and no long contract. Tell me about your business and what you want more of." />
     </>
   );
 }
